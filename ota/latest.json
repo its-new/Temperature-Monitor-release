@@ -1,0 +1,13 @@
+{
+  "version": "0.5.0",
+  "date": "2026-12-04",
+  "notes": "Battery saver, scheduled temperature reports, power source and battery level, 12/24-hour time.",
+  "builds": {
+    "e290": {
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.5.0/tempmon-e290-v0.5.0.bin",
+      "size": 1175520,
+      "sha256": "3fa8f54057479bbbe55ac1efbd74f5bb4ef36cc321247ca6a206e6fd5b9231b3",
+      "sig": ""
+    }
+  }
+}

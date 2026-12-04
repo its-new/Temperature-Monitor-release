@@ -1,0 +1,24 @@
+# Changelog
+
+All releases: https://github.com/its-new/Temperature-Monitor-release/releases
+
+## v0.5.0-alpha — 2026-12-04
+
+First public release. Board: Heltec Vision Master E290.
+
+- Two DS18B20 probe slots with names, 17 icons, 13 presets (freezer, fridge, hot tub / spa,
+  swimming pool, fish tank, …), enable/disable and ice-bath calibration.
+- Alerts for high/low temperature and probe faults, with delays, reminders and "back to normal".
+- Notifications by email, ntfy, SMS (Textbelt) and buzzer, with a routing grid and test buttons.
+- Scheduled temperature reports (every 15 minutes to 24 hours) with the low and high since the last report.
+- Optional offline alert through healthchecks.io.
+- Battery saver: deep sleep between readings, wake with the user button; power source setting,
+  battery level and low-battery alert for a LiPo on the board.
+- E-ink screen with "Updated" time (with seconds), 12/24-hour time, 180° rotation.
+- Web setup page with login, Wi-Fi setup network with captive portal, custom hostname, event log.
+
+**Not yet tested:** buzzer tones, healthchecks.io offline alert, SMS (Textbelt), scheduled
+temperature reports, battery-saver power consumption, factory reset and the setup network after a reset.
+
+This version can't update itself online; install v0.6.0 or later with the web installer to get
+online updates.

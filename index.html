@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature Monitor – Web installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+ :root{--blue:#1f6fb2;--ink:#1d2733;--muted:#5b6673;--line:#dde3ea;--bg:#f3f5f8}
+ *{box-sizing:border-box}
+ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+ header{background:#1d3550;color:#fff;padding:28px 20px}
+ header h1{margin:0;font-size:26px}
+ header p{margin:6px 0 0;opacity:.85}
+ main{max-width:760px;margin:0 auto;padding:20px}
+ .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+ h2{font-size:19px;margin:0 0 10px}
+ label{font-weight:600;display:block;margin-bottom:6px}
+ select{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);width:100%;max-width:420px}
+ .ver{color:var(--muted);margin:10px 0 16px}
+ esp-web-install-button button,.btn{font-size:17px;padding:12px 22px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer}
+ .warn{background:#fff4d6;border:1px solid #f0d48a;border-radius:8px;padding:10px 14px}
+ .muted{color:var(--muted)}
+ ol li{margin-bottom:6px}
+ a{color:var(--blue)}
+ code{background:#eef1f5;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+ <h1>ESP32 Temperature Monitor</h1>
+ <p>Web installer — install or update the firmware over USB from your browser.</p>
+</header>
+<main>
+ <div class="card">
+  <h2>1. Choose your board</h2>
+  <label for="board">Board</label>
+  <select id="board">
+   <option value="e290">Heltec Vision Master E290 (2.9" e-ink)</option>
+  </select>
+  <p class="ver" id="ver">Loading version…</p>
+
+  <h2>2. Connect and install</h2>
+  <p id="unsupported" class="warn" style="display:none">This browser can't talk to USB devices.
+   Please use <b>Chrome</b> or <b>Edge</b> on a computer (Windows, Mac, Linux or ChromeOS), or Chrome
+   on Android. Safari, Firefox and iPhone/iPad don't support it.</p>
+  <esp-web-install-button id="install" manifest="manifests/e290.json">
+   <button slot="activate">Connect &amp; install</button>
+   <span slot="unsupported"></span>
+   <span slot="not-allowed">The page must be opened over https.</span>
+  </esp-web-install-button>
+  <ol class="muted" style="margin-top:16px">
+   <li>Connect the board with a USB-C <b>data</b> cable (some cables only charge).</li>
+   <li>Click <b>Connect &amp; install</b> and choose the board's port (usually “USB JTAG/serial debug unit”).</li>
+   <li><b>New board, or one running other firmware (e.g. Meshtastic):</b> choose <b>Erase device</b>.
+     <b>Updating this firmware:</b> don't erase, and your settings are kept.</li>
+   <li>Wait about a minute. When it says the installation is complete, unplug and replug the USB
+     cable (or press <b>RST</b>).</li>
+  </ol>
+  <p class="warn"><b>Board not found or “Failed to connect”?</b> Hold the <b>BOOT</b> button while plugging in
+   the USB cable, then click Connect &amp; install again. Close other programs using the port
+   (serial monitors, the Meshtastic web client, other installer tabs). Devices in Battery saver mode:
+   press the user button first to wake them.</p>
+ </div>
+
+ <div class="card">
+  <h2>3. Set it up</h2>
+  <ol>
+   <li>The screen shows a Wi-Fi network called <code>TempMon-XXXX</code>. Join it with your phone or computer;
+     the setup page opens by itself (or browse to <code>http://192.168.4.1</code>).</li>
+   <li>Log in with user <b>admin</b> and an empty password.</li>
+   <li>On the <b>Wi-Fi</b> tab choose your network and connect. The screen then shows the device's
+     address, e.g. <code>tempmon-ab12.local</code>.</li>
+   <li>Set a password on the <b>Device</b> tab, name the probes, set alert limits and notifications.</li>
+  </ol>
+  <p>Full instructions: <a href="https://github.com/its-new/Temperature-Monitor-release#readme">User guide</a> ·
+   <a href="https://github.com/its-new/Temperature-Monitor-release/blob/main/docs/hardware.md">Hardware guide</a> ·
+   <a href="https://github.com/its-new/Temperature-Monitor-release/releases">Releases</a></p>
+ </div>
+
+ <div class="card">
+  <h2>Updating later</h2>
+  <p>From version 0.6.0 the device updates itself: open its setup page, <b>Update</b> tab, and click
+   <b>Check for updates</b>. Updates are digitally signed, and your settings are kept. You can also use
+   this page at any time (don't erase).</p>
+ </div>
+ <p class="muted" style="text-align:center">Installer by <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>.</p>
+</main>
+<script>
+ if(!('serial' in navigator))document.getElementById('unsupported').style.display='';
+ const sel=document.getElementById('board'),btn=document.getElementById('install'),ver=document.getElementById('ver');
+ async function show(){const m='manifests/'+sel.value+'.json';btn.setAttribute('manifest',m);
+  try{const r=await fetch(m,{cache:'no-store'});const j=await r.json();ver.textContent='Firmware version '+j.version;}
+  catch(e){ver.textContent='';}}
+ sel.onchange=show;show();
+</script>
+</body>
+</html>
