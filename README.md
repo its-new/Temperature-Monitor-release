@@ -39,6 +39,7 @@ garages, basements, water heaters, indoor/outdoor temperature.
 - [How alerts behave](#how-alerts-behave)
 - [Troubleshooting](#troubleshooting)
 - [Security notes](#security-notes)
+- [License](#license)
 - [Planned](#planned)
 
 ---
@@ -904,6 +905,14 @@ The board's **user button** (E290: GPIO21 — not RST or BOOT):
   and never sent back to the web page — the page only shows "(saved)".
 - The `TempMon-XXXX` setup network is open (no password) and only appears when no Wi-Fi is
   configured or the saved network is unreachable.
+
+---
+
+## License
+
+Copyright © 2026 its-new. All rights reserved. The source code is proprietary; the published
+firmware binaries may be used free of charge on your own devices. See [LICENSE](LICENSE) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 

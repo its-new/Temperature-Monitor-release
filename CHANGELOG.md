@@ -2,6 +2,18 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.6.0 — 2026-12-04
+
+- **Online firmware updates:** new **Update** tab. Check for new versions (and optionally once a
+  day, with a "firmware update available" message), install with one click, or install from a
+  downloaded file. Updates are digitally signed and checked by the device before installing;
+  settings are kept.
+- Web installer and public user guide, hardware guide.
+- License: free use of the firmware binaries on your own devices (see LICENSE).
+
+Devices on v0.5.0 need one install of v0.6.0 with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
+(don't erase, to keep settings). Later versions can then be installed from the Update tab.
+
 ## v0.5.0-alpha — 2026-12-04
 
 First public release. Board: Heltec Vision Master E290.

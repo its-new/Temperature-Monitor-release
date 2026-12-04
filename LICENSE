@@ -1,0 +1,42 @@
+ESP32 Temperature Monitor
+Copyright (c) 2026 its-new (https://github.com/its-new). All rights reserved.
+
+1. SOURCE CODE
+
+The source code of this project (firmware, web page, scripts and documentation in the
+its-new/Temperature-Monitor repository) is proprietary. No permission is granted to copy,
+modify, publish, distribute, sublicense or sell it, in whole or in part, without the prior
+written permission of the copyright holder.
+
+2. FIRMWARE BINARIES
+
+The compiled firmware files published at
+https://github.com/its-new/Temperature-Monitor-release (files named tempmon-*.bin) may be
+downloaded, installed and used free of charge, for personal or commercial purposes, on any
+number of devices you own or manage, subject to these conditions:
+
+  a. You may not modify, decompile, disassemble or reverse engineer the binaries, except to the
+     extent that this restriction is not allowed by applicable law or by the license of a
+     third-party component (see section 3).
+  b. You may not sell the binaries, or distribute them separately from the device they are
+     installed on. To share them, link to the release page instead.
+  c. Devices you sell or give away with the firmware installed must not be advertised as made
+     or endorsed by the copyright holder.
+
+3. THIRD-PARTY COMPONENTS
+
+The firmware includes third-party software that is licensed under its own terms, listed in
+THIRD-PARTY-NOTICES.md. Those terms apply to those components and take precedence over this
+license where they conflict. Nothing in this license limits the rights those licenses give you.
+
+4. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+
+This is a monitoring aid, not a safety device. Do not rely on it as the only protection where
+a missed or false alert could cause injury, illness or loss (for example food storage, medical
+supplies, animals or hot tubs). Always use appropriate primary safety measures.
