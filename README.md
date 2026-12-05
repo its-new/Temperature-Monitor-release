@@ -171,7 +171,8 @@ The easiest way is the **web installer** — no software to install:
 3. On the installer page, choose your board and click **Connect**, pick the board's port
    (E290: "USB JTAG/serial debug unit"), then **Install**.
    - **New board, or one running other firmware (e.g. Meshtastic):** choose **Erase device**.
-   - **Re-installing over this firmware:** leave erase off to keep your settings.
+   - **Re-installing over this firmware:** leave erase off to keep your settings (the installer
+     rewrites the firmware but not the settings area).
 4. Wait about a minute until it says the installation is complete, then unplug and replug the
    USB cable (or press **RST**). Continue with [First-time setup](#first-time-setup).
 
@@ -185,8 +186,13 @@ the [releases page](https://github.com/its-new/Temperature-Monitor-release/relea
 
 ```bash
 pip install esptool
-esptool.py --chip esp32s3 write_flash 0x0 tempmon-e290-v0.6.0-full.bin
+esptool.py --chip esp32s3 write_flash 0x0 tempmon-e290-v0.6.1-full.bin
 ```
+
+The `-full.bin` is a complete image for a **new board**: it also blanks the settings area, so a
+board that already has settings is reset to defaults. To update a configured board, use the
+**Update** tab (online or "Install from a file") or the web installer without erase — both keep
+the settings.
 
 Once installed, later versions can be installed from the device's own setup page — see
 [Firmware updates](#firmware-updates).

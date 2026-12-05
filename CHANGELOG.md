@@ -4,6 +4,9 @@ All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
 ## v0.6.1 — 2026-12-05
 
+- **Web installer fix (2026-12-05):** installing without "Erase device" now keeps your settings.
+  Before, the installer wrote the complete image, which also blanked the settings area.
+
 - **Offline alert (healthchecks.io):** pings can be 1 minute to 24 hours apart (was 1–60 minutes).
   In battery saver, pings go out at the next regular wake-up instead of waking the device extra
   times, so a slow ping schedule saves battery. The Notify tab now shows the Period and Grace Time

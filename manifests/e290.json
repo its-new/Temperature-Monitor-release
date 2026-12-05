@@ -8,8 +8,20 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "../firmware/v0.6.1/tempmon-e290-v0.6.1-full.bin",
+          "path": "../firmware/v0.6.1/parts/bootloader.bin",
           "offset": 0
+        },
+        {
+          "path": "../firmware/v0.6.1/parts/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "../firmware/v0.6.1/parts/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "../firmware/v0.6.1/tempmon-e290-v0.6.1.bin",
+          "offset": 65536
         }
       ]
     }
