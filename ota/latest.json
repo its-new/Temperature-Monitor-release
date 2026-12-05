@@ -1,13 +1,13 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "date": "2026-12-05",
-  "notes": "New start-up screen with a thermometer graphic.",
+  "notes": "Screen messages such as \"Updating firmware\" now fit on one line.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.2/tempmon-e290-v0.6.2.bin",
-      "size": 1217952,
-      "sha256": "5c920a537f06f688cb982856bd2d98300dca293eeb59c4107b71e20cb6d9112a",
-      "sig": "MEYCIQD0NvT47FbjR5SrtGf46vtyAtkdT7BFTFjKAfTbmNmm0QIhAIHPnqTRXyKbYEaKor6Djy5a0OdcFas2DFn/caaJI/V2"
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.3/tempmon-e290-v0.6.3.bin",
+      "size": 1220944,
+      "sha256": "6a4593560c59793f87925a0cffdccc73dfbf67881c4f0a88b5dcaac46d897af7",
+      "sig": "MEYCIQCv59FttyXw7iYIk65gzvWA6oi0OJbl2bSTpbPPgrrv4AIhAMbeKEHOBwbuVe5pYCJJOBNM85f8JL5LPmHaJwGb38D/"
     }
   }
 }

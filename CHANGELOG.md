@@ -2,6 +2,11 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.6.3 — 2026-12-05
+
+- Screen messages: titles too wide for the large font ("Updating firmware", "FACTORY RESET?") now use a
+  smaller bold font instead of wrapping onto two lines.
+
 ## v0.6.2 — 2026-12-05
 
 - New start-up screen: a thermometer graphic with the name, firmware version and "Starting...".
