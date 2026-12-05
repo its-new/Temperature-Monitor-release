@@ -225,6 +225,10 @@ again so you can fix the settings, while the device keeps retrying your network 
 
 ## The device screen
 
+**Start-up:** after power-up or a restart the screen shows a thermometer, the name, the firmware
+version and "Starting..." until the first reading (a few seconds). Waking from battery-saver sleep
+doesn't show it.
+
 **Header line:** device name on the left; on the right, the device's network address
 (`name.local`), or `Setup: TempMon-XXXX 192.168.4.1` while the setup network is open. With a LiPo
 battery it starts with the battery level (`80%`, or `LOW BATT`); in battery saver mode while asleep

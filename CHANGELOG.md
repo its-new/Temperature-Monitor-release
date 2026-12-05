@@ -2,6 +2,10 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.6.2 — 2026-12-05
+
+- New start-up screen: a thermometer graphic with the name, firmware version and "Starting...".
+
 ## v0.6.1 — 2026-12-05
 
 - **Web installer fix (2026-12-05):** installing without "Erase device" now keeps your settings.

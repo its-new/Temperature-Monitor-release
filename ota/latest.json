@@ -1,13 +1,13 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "date": "2026-12-05",
-  "notes": "Healthchecks.io pings can now be 1 minute to 24 hours apart (they no longer wake the device on battery). Battery saver can be switched on next to the reading interval on the Probes tab.",
+  "notes": "New start-up screen with a thermometer graphic.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.1/tempmon-e290-v0.6.1.bin",
-      "size": 1217664,
-      "sha256": "a673fdbae990621eace9907312d163170151ed95c05bf1817725543731e34a1e",
-      "sig": "MEQCIDYwaohhbefwci7dtjMz3YFK61+giwGWfu5SoyOQerBtAiAxnSMQeBUi9RXSV09/VBBF5hWTtzavVym5xMrKjgE9qA=="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.2/tempmon-e290-v0.6.2.bin",
+      "size": 1217952,
+      "sha256": "5c920a537f06f688cb982856bd2d98300dca293eeb59c4107b71e20cb6d9112a",
+      "sig": "MEYCIQD0NvT47FbjR5SrtGf46vtyAtkdT7BFTFjKAfTbmNmm0QIhAIHPnqTRXyKbYEaKor6Djy5a0OdcFas2DFn/caaJI/V2"
     }
   }
 }

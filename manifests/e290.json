@@ -1,6 +1,6 @@
 {
   "name": "ESP32 Temperature Monitor (Heltec Vision Master E290)",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,19 +8,19 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "../firmware/v0.6.1/parts/bootloader.bin",
+          "path": "../firmware/v0.6.2/parts/bootloader.bin",
           "offset": 0
         },
         {
-          "path": "../firmware/v0.6.1/parts/partitions.bin",
+          "path": "../firmware/v0.6.2/parts/partitions.bin",
           "offset": 32768
         },
         {
-          "path": "../firmware/v0.6.1/parts/boot_app0.bin",
+          "path": "../firmware/v0.6.2/parts/boot_app0.bin",
           "offset": 57344
         },
         {
-          "path": "../firmware/v0.6.1/tempmon-e290-v0.6.1.bin",
+          "path": "../firmware/v0.6.2/tempmon-e290-v0.6.2.bin",
           "offset": 65536
         }
       ]
