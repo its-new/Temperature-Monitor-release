@@ -2,6 +2,17 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.6.1 — 2026-12-05
+
+- **Offline alert (healthchecks.io):** pings can be 1 minute to 24 hours apart (was 1–60 minutes).
+  In battery saver, pings go out at the next regular wake-up instead of waking the device extra
+  times, so a slow ping schedule saves battery. The Notify tab now shows the Period and Grace Time
+  to set on healthchecks.io.
+- **Battery saver on the Probes tab:** a checkbox next to the reading interval. Choosing an interval
+  under 1 minute turns battery saver off, with a warning; turning it on with a faster interval sets
+  the interval to 1 minute.
+- If you used a ping interval before, it's kept.
+
 ## v0.6.0 — 2026-12-04
 
 - **Online firmware updates:** new **Update** tab. Check for new versions (and optionally once a

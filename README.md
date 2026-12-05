@@ -308,8 +308,12 @@ One card per slot:
 10 seconds (default), 30 seconds, 1, 2, 5, 10, 15 or 30 minutes, or 1, 2, 3 or 6 hours. Shorter keeps
 the screen and Status page more up to date; longer uses less power. While a bad reading is being
 confirmed as a probe fault, or an out-of-range reading is waiting out the alarm delay, the device
-reads every 5 seconds anyway, so a long interval doesn't delay alerts. In
-[battery saver](#battery-saver) mode the shortest interval is 1 minute (shorter ones are greyed out).
+reads every 5 seconds anyway, so a long interval doesn't delay alerts.
+
+**Battery saver** checkbox (under the interval, shown for 1 minute or longer): sleep between
+readings — the same setting as Device → Power mode, so everything can be set in one place. Choosing
+an interval **shorter than 1 minute** hides the checkbox; if battery saver was on, a red warning
+says it will be turned off, and saving asks you to confirm. See [Battery saver](#battery-saver).
 
 Click **Save Settings** at the bottom to save all slots and the reading interval at once.
 
@@ -663,29 +667,45 @@ Reported at 2:00 PM. Next report at 8:00 PM.
 tub in winter). Off by default.
 
 A device that has lost power can't send a "power lost" message. Instead, the device sends a small
-**"I'm alive" ping** to [healthchecks.io](https://healthchecks.io) every few minutes. If the pings
+**"I'm alive" ping** to [healthchecks.io](https://healthchecks.io) on a schedule. If the pings
 stop — power cut, unplugged, Wi-Fi or internet down, or a crash — healthchecks.io notices and
 alerts you. It works independently of the device's own email/ntfy/SMS settings.
 
 **Set up:**
 
 1. Create a free account at [healthchecks.io](https://healthchecks.io).
-2. **Add Check**. Set **Period** to how often the device pings (e.g. 5 minutes) and **Grace time**
-   to a few minutes more (e.g. 5 minutes). Give it a name like "Garage freezer monitor".
+2. **Add Check** and give it a name like "Garage freezer monitor". Leave Period and Grace Time for
+   step 5.
 3. Copy the check's **ping URL** (looks like `https://hc-ping.com/xxxxxxxx-xxxx-…`).
 4. In healthchecks.io, under **Integrations**, choose how you want to be alerted (email is set up
    automatically; ntfy, SMS, phone apps and others are available).
-5. On the device's **Notify** tab, in **Offline alert (healthchecks.io)**: paste the ping URL, set
-   **Ping every** to the same number of minutes as the Period, tick **Send heartbeat pings**, and
-   click **Save & send test ping**. The check should turn green ("up") in healthchecks.io.
+5. On the device's **Notify** tab, in **Offline alert (healthchecks.io)**: paste the ping URL,
+   choose **Ping every**, tick **Send heartbeat pings**, and click **Save & send test ping**. The
+   card shows the **Period** and **Grace Time** to enter on healthchecks.io for your settings — set
+   those on the check. The check should turn green ("up") in healthchecks.io.
 6. Test it: unplug the device. After the period plus grace time, healthchecks.io sends a "down"
    alert. Plug it back in and you'll get an "up" message after the next ping.
 
 Notes:
-- The device pings right after start-up, then on the set interval (1–60 minutes). If a ping fails
-  it retries every minute; the first failure and the recovery are written to the Log.
-- In [battery saver](#battery-saver) mode each ping turns on Wi-Fi, which uses far more power than
-  a reading. Use a long ping interval (e.g. 60 minutes) and set the healthchecks.io Period to match.
+- **Ping every:** 1 minute to 24 hours. The device pings right after start-up, then on that
+  interval. If a ping fails it retries every minute (in battery saver: at each wake-up); the first
+  failure and the recovery are written to the Log.
+- **How quickly you're told:** about Period + Grace Time after the device stops. Shorter pings mean
+  faster alerts; in battery saver they also mean more battery use.
+- **Battery saver:** the device doesn't wake up just to ping. Pings go out at the first regular
+  wake-up after they're due, so the real interval is the ping interval rounded up to a whole
+  number of reading intervals (e.g. ping every 1 hour with readings every 15 minutes → every hour;
+  ping every 1 hour with readings every 2 hours → every 2 hours). Each ping turns on Wi-Fi, which
+  uses far more power than a reading, so choose the longest interval you can accept, e.g. the same
+  as the reading interval, or a few hours. The card works out the matching Period and Grace Time
+  (Grace Time includes one reading interval so a slightly late wake-up doesn't cause a false alarm).
+
+  | Reading interval | Ping every | healthchecks.io Period | Grace Time | Told within about |
+  |---|---|---|---|---|
+  | 15 minutes | 1 hour | 1 hour | 30 minutes | 1 hour 30 min |
+  | 1 hour | 1 hour | 1 hour | 1 hour 15 min | 2 hours 15 min |
+  | 6 hours | 6 hours | 6 hours | 7 hours | 13 hours |
+- **Always on (USB):** pings are exact; 5–15 minutes is a good choice.
 - Self-hosted healthchecks (or compatible services) work too: paste their ping URL.
 - The ping URL is the only thing healthchecks.io needs; treat it like a password (anyone with it
   could send fake "I'm alive" pings).
@@ -694,9 +714,19 @@ Notes:
 
 ## Battery saver
 
-For running on a battery, set **Device → Power mode → Battery saver**. The ESP32 then deep-sleeps
+For running on a battery or USB power bank, tick **Battery saver** under the reading interval on
+the **Probes** tab (or set **Device → Power mode → Battery saver**). The ESP32 then deep-sleeps
 between readings and draws very little power; the e-ink screen keeps showing the last reading
-without using any power.
+without using any power. Battery saver needs a reading interval of 1 minute or longer: choosing a
+shorter one turns it off (with a warning), and turning it on with a shorter interval sets the
+interval to 1 minute.
+
+**Readings and Wi-Fi are separate.** A reading only wakes the processor for about a second; Wi-Fi
+is what uses most of the battery. So you can read often (e.g. every 5 minutes, for an up-to-date
+screen and quick alarms) while using Wi-Fi rarely: Wi-Fi turns on only for alerts, temperature
+reports and healthchecks pings — each with its own schedule on the Notify tab, which can be hours
+apart — plus once a day for the clock and the update check. For the longest battery life, keep
+reports and pings infrequent (e.g. reports every 12–24 hours, pings every 6–24 hours).
 
 **What happens on each wake-up (set by Probes → "Read probes and update the screen every", minimum 1 minute):**
 

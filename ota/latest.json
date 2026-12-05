@@ -1,13 +1,13 @@
 {
-  "version": "0.6.0",
-  "date": "2026-12-04",
-  "notes": "Online firmware updates: the Update tab checks for new versions, installs signed updates, or installs from a file. Your settings are kept.",
+  "version": "0.6.1",
+  "date": "2026-12-05",
+  "notes": "Healthchecks.io pings can now be 1 minute to 24 hours apart (they no longer wake the device on battery). Battery saver can be switched on next to the reading interval on the Probes tab.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.0/tempmon-e290-v0.6.0.bin",
-      "size": 1214752,
-      "sha256": "1e9504cab778ffead5e99aa1005164951b97ab5a23dd664de64c46a8ad534ac3",
-      "sig": "MEQCIBWijpJmEXAPnUiv3lObCdFYlanunktk2zKVqPW2Efx7AiBH0fot0bcao0B2LkxwM+BHtJocOXQqwqJCq19CX2N1Ag=="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.1/tempmon-e290-v0.6.1.bin",
+      "size": 1217664,
+      "sha256": "a673fdbae990621eace9907312d163170151ed95c05bf1817725543731e34a1e",
+      "sig": "MEQCIDYwaohhbefwci7dtjMz3YFK61+giwGWfu5SoyOQerBtAiAxnSMQeBUi9RXSV09/VBBF5hWTtzavVym5xMrKjgE9qA=="
     }
   }
 }
