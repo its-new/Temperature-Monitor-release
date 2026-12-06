@@ -2,7 +2,7 @@
 
 A Wi-Fi temperature monitor for ESP32 boards with an e-ink display. It reads up to two DS18B20
 probes, shows the readings on its screen, and alerts you by **email**, **ntfy push notification**,
-**SMS** (Textbelt) and/or a **buzzer** when a temperature goes out of range or a probe fails. It
+**SMS** (Textbelt) and/or a **beeper** when a temperature goes out of range or a probe fails. It
 can also send the current readings on a schedule (e.g. pool temperature every 6 hours), and run on
 a battery with deep sleep between readings. Everything is set up from a web page served by the
 device itself — no app or cloud account needed.
@@ -57,7 +57,7 @@ garages, basements, water heaters, indoor/outdoor temperature.
   - Email (Gmail or any SMTP server with SSL on port 465)
   - [ntfy](https://ntfy.sh) push notifications (public server or self-hosted)
   - SMS via [Textbelt](https://textbelt.com), with a daily limit to protect your credits
-  - Buzzer, with volume, repeat and quiet hours
+  - Beeper (piezo buzzer or speaker), with volume, repeat and quiet hours
 - **17 icons and 13 presets** (Freezer, Fridge, Hot tub / spa, Swimming pool, Fish tank, …): a
   preset fills in the name, icon and suggested alert limits in one click.
 - **Scheduled temperature reports (optional)**: the current readings sent every 15 minutes to
@@ -98,7 +98,7 @@ wire. A **4.7 kΩ pull-up resistor** between data and 3.3 V is required (many pr
 adapters include one).
 
 **Optional:**
-- A passive piezo buzzer or small speaker for audible alarms.
+- A passive piezo buzzer or small speaker as a beeper for audible alarms.
 - A single-cell LiPo battery on the board's battery connector (charged over USB), or a USB power
   bank, for battery use — see [Battery saver](#battery-saver).
 
@@ -138,13 +138,13 @@ E290 GND (J2-39) ─────────────────── Probe
   uses the ESP32's own antenna. (If you flash LoRa firmware such as Meshtastic back onto the board,
   connect the LoRa antenna first — transmitting without one can damage the radio.)
 
-### Buzzer (optional)
+### Beeper (optional)
 
-The buzzer output is **GPIO47** (header **J3 pin 38**) by default; the pin can be changed on the
-Notify tab. The firmware outputs a 2.7 kHz tone, so use a **passive** buzzer or a speaker — an
-"active" buzzer will only click.
+The beeper output is **GPIO47** (header **J3 pin 38**) by default; the pin can be changed on the
+Device tab under **Advanced configuration**. The firmware outputs a 2.7 kHz tone, so use a
+**passive** piezo buzzer or a speaker — an "active" buzzer will only click.
 
-- **Passive piezo buzzer:** GPIO47 → 100 Ω → buzzer (+); buzzer (−) → GND.
+- **Passive piezo buzzer:** GPIO47 → 100 Ω → piezo (+); piezo (−) → GND.
 - **Small 8 Ω speaker:** needs a transistor driver; an ESP32 pin cannot drive a speaker directly.
   GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
@@ -153,7 +153,7 @@ Notify tab. The firmware outputs a 2.7 kHz tone, so use a **passive** buzzer or 
 
 | Button | Use |
 |---|---|
-| **User button** (GPIO21) | Silence the buzzer; wake from battery saver sleep; hold for login reset or factory reset (see [Board button and resets](#board-button-and-resets)) |
+| **User button** (GPIO21) | Silence the beeper; wake from battery saver sleep; hold for login reset or factory reset (see [Board button and resets](#board-button-and-resets)) |
 | **RST** | Restart |
 | **BOOT** | Only for flashing (hold while pressing RST if an upload won't connect) |
 
@@ -225,6 +225,19 @@ again so you can fix the settings, while the device keeps retrying your network 
 
 ## The device screen
 
+<p align="center">
+<img src="docs/images/screen-two-probes.png" width="440" alt="Screen with two probes: Freezer and Fridge readings, Updated time and next reading">
+<img src="docs/images/screen-one-probe.png" width="440" alt="Screen with one probe: large hot tub reading">
+</p>
+<p align="center">
+<img src="docs/images/screen-alarm-update.png" width="440" alt="Screen with a HIGH alarm, a probe fault and the new firmware notice">
+<img src="docs/images/screen-one-probe-24h.png" width="440" alt="Screen with one probe in 24-hour format and a short reading interval">
+</p>
+
+*Two probes · one probe · an alarm, a probe fault and the new-firmware notice · 24-hour clock with
+readings every few seconds (no "next" time). These images are drawn from the firmware's screen
+layout and fonts; the real panel looks the same in black on grey.*
+
 **Start-up:** after power-up or a restart the screen shows a thermometer, the name, the firmware
 version and "Starting..." until the first reading (a few seconds). Waking from battery-saver sleep
 doesn't show it.
@@ -247,13 +260,17 @@ on the Device tab. With two probes the icon is small, before the name; with one 
 to the left of the reading. A badge on the right of the name shows **HIGH**, **LOW** or **SIM**
 (simulation running).
 
-**Bottom line:** `Updated 2:05:32 PM` (larger text) — the time of the last reading, to the second,
-in 12- or 24-hour format (Device tab). With a reading interval of a minute or more it also shows
-the next one in small text: `Updated 12:05:32 PM  next 6:05 PM`. E-ink keeps showing
+**Bottom of the screen:** `Updated 2:05:32 PM` (larger text, centred) — the time of the last
+reading, to the second, in 12- or 24-hour format (Device tab). With a reading interval of a minute
+or more the next reading is shown underneath in small text: `next 2:10:32 PM`. E-ink keeps showing
 the last image even with no power, so if the device stops (power cut, unplugged, crash) the time
 stops too: a "next" time in the past means the device isn't working. Until the clock has been set
 from the internet it shows `Last read 0h 3m after start` instead. For an alert when this happens, see
 [Offline alert (healthchecks.io)](#offline-alert-healthchecksio).
+
+**New firmware:** when the daily update check (or **Check for updates**) finds a newer version, a
+small inverted bar above the "Updated" time shows `New firmware v0.7.1 available`. It goes away
+once the update is installed; switch it off on the Update tab if you prefer.
 
 When a probe has a problem, an inverted banner shows the message (e.g. **Probe not found**) with
 the last good reading underneath: `last 38.2F, 12m ago`. A slot that is enabled but has no probe
@@ -280,6 +297,10 @@ at the device can stop an alarm). Click **Log in** (top right) and enter the **u
   always required.
 - Change both on the **Device** tab.
 - You stay logged in on that browser until you click **Log out** or don't use the page for 12 hours.
+- **Remember me on this browser:** tick it when logging in to stay logged in for 30 days, even
+  after the device restarts or sleeps in battery saver mode. The login box also fills in your user
+  name next time. Log out to forget the browser; changing the password or a login reset (user
+  button) forgets all remembered browsers.
 - Changing the password logs out all other browsers.
 - After 5 wrong attempts, logins are blocked for 30 seconds.
 - Failed logins are recorded in the log with the IP address, browser/device type (e.g. "iPhone
@@ -295,7 +316,9 @@ at the device can stop an alarm). Click **Log in** (top right) and enter the **u
 - **Probes on the wire** (logged in only): every DS18B20 found, with its 16-character ID and raw reading.
 - **Battery** level and voltage, when the power source is a LiPo on the board (outlined in red when low).
 - Device time (once set from the internet).
-- A **Silence** button appears while the buzzer is sounding.
+- **New version available** when the update check has found newer firmware — shown to everyone,
+  with a link to the Update tab when logged in.
+- A **Silence** button appears while the beeper is sounding.
 - In battery saver mode, a yellow bar at the top of every tab counts down until the device goes back
   to sleep, with a **Stay awake** button.
 
@@ -377,16 +400,18 @@ readings, so very short times are rounded up to roughly the next reading.
 
 ### Notify tab
 
-One card per channel, each with its own on/off switch and a **Save & test** button. See
+One card per channel — **Beeper** first, then Email, ntfy, SMS (Textbelt), Offline alert
+(healthchecks.io) and Temperature reports — each with its own on/off switch, a **Save & test**
+button, and links to the service's website and sign-up page. See
 [Setting up notifications](#setting-up-notifications) for details.
 
 **What goes where** — a grid of events × channels:
 
 | Event | Default channels |
 |---|---|
-| High/low alarm | Email, ntfy, SMS, Buzzer |
+| High/low alarm | Email, ntfy, SMS, Beeper |
 | Back to normal | Email, ntfy |
-| Probe fault | Email, ntfy, SMS, Buzzer |
+| Probe fault | Email, ntfy, SMS, Beeper |
 | Device events (restart, low battery, update) | ntfy |
 | Temperature report | Email, ntfy (see [Temperature reports](#temperature-reports)) |
 
@@ -396,7 +421,7 @@ notification settings** to save.
 ### Log tab
 
 The last 20 events, newest first, with date and time (to the second): alarms, back-to-normal,
-faults, messages sent / retried / failed, tests, simulations, failed logins, buzzer silenced,
+faults, messages sent / retried / failed, tests, simulations, failed logins, beeper silenced, GPIO changes,
 device restarts, power mode / power source changes, battery low / OK, and Wi-Fi unavailable in
 battery saver. Scheduled temperature reports are not logged when sent (they would push out the
 alerts), only when they fail. The log survives power cuts and deep sleep. **Clear log** empties it.
@@ -421,11 +446,12 @@ alerts), only when they fail. The log survives power cuts and deep sleep. **Clea
 | Rotate screen 180° | Turns the display upside down for mounting the other way up. |
 | Time zone | US zones and UTC. Used for log times and quiet hours. The clock is set from the internet automatically. |
 | Power mode | **Always on** (USB power) or **Battery saver** (deep sleep between readings). See [Battery saver](#battery-saver). |
-| Power source | **USB power adapter**, **USB power bank**, or **LiPo battery on the board's battery connector**. See [Power source and battery level](#power-source-and-battery-level). |
-| Low-battery alert / level | LiPo only: alert when the battery drops below this voltage (default 3.50 V). |
-| Stay awake for setup | Battery saver only: minutes the device stays awake after a button wake-up or power-up (1–60, default 10). |
+| Power source | **USB power adapter**, **USB power bank**, or **LiPo/Li-Ion battery connected to the board's battery connector**. See [Power source and battery level](#power-source-and-battery-level). |
+| Low-battery alert / level | LiPo/Li-Ion only: alert when the battery drops below this voltage (default 3.50 V). |
+| Stay awake period | Battery saver only: minutes the device stays awake after a button wake-up or power-up (1–60, default 10). |
 | Setup page login | User name (required) and password (optional). Tick **Remove password** to clear it. |
 | Restart device | Reboots the device. |
+| **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: probes **GPIO17** (J2 pin 35), beeper **GPIO47** (J3 pin 38); **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
 
 ### Update tab
 
@@ -438,6 +464,7 @@ Shows the installed firmware version and checks for new releases. See
 | Install update | Downloads, checks the signature, installs and restarts. |
 | Check for updates once a day | On by default. Sends a "firmware update available" message (Device events row). |
 | Install updates automatically | Off by default. Always-on mode only. |
+| Show "New firmware available" on the device screen | On by default. A small bar above the "Updated" time. |
 | Install from a file | Upload a `tempmon-<board>-v<version>.bin` from the releases page. |
 
 ---
@@ -615,12 +642,14 @@ Cost controls:
 Messages are kept short (one SMS) and contain no links. (Free carrier email-to-SMS gateways have
 been shut down by the major US carriers, so they are not supported.)
 
-### Buzzer
+### Beeper
+
+A passive piezo buzzer or small speaker on the board sounds alarms at the device (wiring:
+[Beeper](#beeper-optional)). The GPIO is set on the Device tab, under **Advanced configuration**.
 
 | Setting | Default | Notes |
 |---|---|---|
-| Use the buzzer | off | |
-| GPIO pin | 47 | See [Wiring](#buzzer-optional) |
+| Use the beeper | off | |
 | Volume | Medium | Low / Medium / High |
 | Repeat | on | Repeat the alarm pattern until silenced or timed out |
 | Stop repeating after | 1 min | 0 = until silenced |
@@ -628,8 +657,8 @@ been shut down by the major US carriers, so they are not supported.)
 | Alarms and faults still sound during quiet hours | on | |
 
 Alarms and faults play a repeating beep-beep-beep pattern; other events play one short beep. The
-buzzer stops automatically when the temperature is back to normal. **Save & test buzzer** plays one
-alarm cycle even if the buzzer is switched off. In battery saver mode the buzzer can't sound while
+beeper stops automatically when the temperature is back to normal. **Save & test beeper** plays one
+alarm cycle even if the beeper is switched off. In battery saver mode the beeper can't sound while
 the device sleeps: it plays one alarm cycle when the alarm starts.
 
 ### Temperature reports
@@ -646,7 +675,7 @@ Set it up on the **Notify** tab, **Temperature reports** card:
 | Send temperature reports | On / off. |
 | Every | 15 or 30 minutes, or 1, 2, 3, 4, 6, 8, 12 or 24 hours. |
 | Starting at | The time the schedule is based on. Reports go out at the same times every day: every 6 hours starting at 8:00 AM means 2 AM, 8 AM, 2 PM and 8 PM. With 24 hours it's one daily report at that time. The card lists the times and the next report. |
-| Temperature report row (in **What goes where**) | Which channels get reports: email and ntfy by default. The buzzer is never used. |
+| Temperature report row (in **What goes where**) | Which channels get reports: email and ntfy by default. The beeper is never used. |
 
 A report looks like this:
 
@@ -745,7 +774,7 @@ reports and pings infrequent (e.g. reports every 12–24 hours, pings every 6–
 3. Turns on Wi-Fi only when there is something to do: an alert or reminder to send, a
    healthchecks.io ping, or the daily clock update. Reconnecting usually takes about a second
    (the router's channel is remembered); each attempt gives up after about 12 seconds.
-4. If an alarm is sounding and the buzzer is on, plays one beep pattern.
+4. If an alarm is sounding and the beeper is on, plays one beep pattern.
 5. Goes back to sleep. The LoRa radio and display power are switched off.
 
 While an alarm or fault is being confirmed, it wakes every few seconds so alert delays still
@@ -753,7 +782,7 @@ work. Messages that couldn't be sent (no Wi-Fi) are kept and retried, with growi
 (1, 2, 5, 10, then 30 minutes) between Wi-Fi attempts so a dead router doesn't flatten the battery.
 
 **Changing settings.** The web page can't be reached while the device sleeps. Press the board's
-**user button**: it wakes up, connects, and stays awake for the **Stay awake for setup** time
+**user button**: it wakes up, connects, and stays awake for the **Stay awake period**
 (default 10 minutes). Every page load or settings change restarts that timer. A yellow bar at
 the top of the page counts down and has a **Stay awake** button. When the time is up the screen
 header shows **Asleep - press button** and the device goes back to sleep.
@@ -780,7 +809,7 @@ with any of them; the setting only changes what is shown and whether battery ale
 |---|---|---|
 | USB power adapter | not shown | Always-on mode is the normal choice. |
 | USB power bank | not shown | The bank's charge **can't be read** over USB. When it runs flat the device just stops, so use the [offline alert](#offline-alert-healthchecksio) to find out. See the warning below. |
-| LiPo battery on the board's battery connector | % and volts on the screen header, Status and Device tabs | Optional **low-battery alert** (default below 3.50 V), plus an "OK again" message after charging. |
+| LiPo/Li-Ion battery on the board's battery connector | % and volts on the screen header, Status and Device tabs | Optional **low-battery alert** (default below 3.50 V), plus an "OK again" message after charging. |
 
 How it's measured: the board has a voltage divider on the battery connector, read by the ESP32
 on GPIO7 (switched on by GPIO46 only while measuring). It is checked about once a minute (once
@@ -809,8 +838,10 @@ Version 0.6.0 and later can update themselves. Open the setup page, **Update** t
   minute). The page shows the progress and reconnects by itself. **Don't unplug the device while
   it's updating.**
 - **Check for updates once a day** (on by default): when a new version comes out you get a message
-  through the **Device events** row of the Notify tab (ntfy by default), and the Status tab shows
-  a link to the Update tab. In battery saver mode the daily check happens during a normal wake-up.
+  through the **Device events** row of the Notify tab (ntfy by default), the Status tab shows
+  **New version available** (with a link to the Update tab when logged in), and the device screen
+  shows `New firmware vX.Y.Z available` above the "Updated" time (can be switched off on the
+  Update tab). In battery saver mode the daily check happens during a normal wake-up.
 - **Install updates automatically** (off by default, Always-on mode only): installs new versions
   by itself after the daily check.
 - **Install from a file:** for a device without internet access, or to go back to an earlier
@@ -878,7 +909,7 @@ The board's **user button** (E290: GPIO21 — not RST or BOOT):
 
 | Action | Result |
 |---|---|
-| **Short press** | Silences the buzzer. In battery saver mode, **wakes the device** for setup (see [Battery saver](#battery-saver)). |
+| **Short press** | Silences the beeper. In battery saver mode, **wakes the device** for setup (see [Battery saver](#battery-saver)). |
 | **Hold 10 seconds** while running | **Login reset:** user name becomes `admin` with no password, all browsers are logged out, and the screen shows "Login reset". Wi-Fi and all other settings are kept. |
 | **Hold while powering up**, and keep holding **10 seconds** | **Factory reset:** erases *everything* — Wi-Fi, probe names, limits, calibration, notification settings and the log — then restarts in setup mode (`TempMon-XXXX`). The screen shows a warning first; release the button before 10 seconds to cancel. |
 
@@ -896,7 +927,7 @@ The board's **user button** (E290: GPIO21 — not RST or BOOT):
 - It clears ("back to normal") only when the reading is **0.5 °C** back inside the limit, so a
   temperature hovering at the limit doesn't send a stream of alerts.
 - While an alarm continues, a **reminder** is sent at the reminder interval (not by SMS), and the
-  buzzer sounds again.
+  beeper sounds again.
 - A probe problem lasting longer than the **fault delay** sends a fault alert; when the probe reads
   normally again, a "probe OK again" message is sent.
 - On every real start-up (power-up, reset, crash, firmware update) a "device started" message is

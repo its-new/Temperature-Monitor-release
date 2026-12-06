@@ -1,13 +1,13 @@
 {
-  "version": "0.6.3",
-  "date": "2026-12-05",
-  "notes": "Screen messages such as \"Updating firmware\" now fit on one line.",
+  "version": "0.7.0",
+  "date": "2026-12-06",
+  "notes": "Remember me login; centred Updated time with the next reading (with seconds) underneath; \"New version available\" on the Status tab and the screen; Notify tab links to each service; Buzzer renamed Beeper; probe and beeper GPIOs on Device > Advanced configuration.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.6.3/tempmon-e290-v0.6.3.bin",
-      "size": 1220944,
-      "sha256": "6a4593560c59793f87925a0cffdccc73dfbf67881c4f0a88b5dcaac46d897af7",
-      "sig": "MEYCIQCv59FttyXw7iYIk65gzvWA6oi0OJbl2bSTpbPPgrrv4AIhAMbeKEHOBwbuVe5pYCJJOBNM85f8JL5LPmHaJwGb38D/"
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.0/tempmon-e290-v0.7.0.bin",
+      "size": 1228752,
+      "sha256": "1b0ab667c67d62ef38d64412d115af52007bd949aef3e07caf0969eb7b28924e",
+      "sig": "MEQCIBbjElE0Hk7Gf6aTq8iq1OJyfJJUbOiGKoO22lplYQS8AiAH/leVC3ZTyxxQR3/GkUvDd4trD3lvp531l4PAUgXI0g=="
     }
   }
 }

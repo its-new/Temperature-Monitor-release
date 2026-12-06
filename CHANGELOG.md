@@ -2,6 +2,26 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.7.0 — 2026-12-06
+
+- **Remember me:** tick it when logging in to stay logged in on that browser for 30 days, even after
+  a restart or battery-saver sleep. The login box also remembers your user name.
+- **Screen:** "Updated" time centred, with the next reading (now with seconds) underneath.
+- **New version notice:** when a newer firmware is found, the Status tab shows
+  **New version available** (also when not logged in) and the screen shows
+  "New firmware vX.Y.Z available" above the "Updated" time. The screen notice can be switched off
+  on the Update tab.
+- **Notify tab:** each service now links to its website and sign-up page (Gmail app passwords,
+  ntfy.sh and its apps, Textbelt, healthchecks.io). The buzzer is now called the **Beeper** and its
+  card is at the top.
+- **Device tab → Advanced configuration:** choose the GPIO for the probes and for the beeper from
+  the board's free pins (defaults: probes GPIO17, beeper GPIO47). The beeper pin moved here from
+  the Notify tab.
+- **Device tab → Power:** Power source is above the stay-awake setting, now called
+  **Stay awake period**; the battery option is now "LiPo/Li-Ion battery connected to the board's
+  battery connector".
+- A probe fault in two-probe mode shows "last … ago" in a smaller font so it fits.
+
 ## v0.6.3 — 2026-12-05
 
 - Screen messages: titles too wide for the large font ("Updating firmware", "FACTORY RESET?") now use a

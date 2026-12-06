@@ -10,7 +10,7 @@ with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
 - [Wiring the probes](#wiring-the-probes)
 - [Placing the probes](#placing-the-probes)
 - [Power and battery](#power-and-battery)
-- [Buzzer (optional)](#buzzer-optional)
+- [Beeper (optional)](#beeper-optional)
 - [Enclosure](#enclosure)
 - [Checklist before powering up](#checklist-before-powering-up)
 
@@ -27,7 +27,7 @@ with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
 | USB-C **data** cable | 1 | For installing the firmware (some cables only charge). |
 | USB power adapter, 5 V 1 A or more | 1 | For always-on use. |
 | *Optional:* 3.7 V LiPo battery, 1 cell, with **JST 1.25 mm (SH1.25 / "Micro JST 1.25") 2-pin** plug | 1 | For battery use (e.g. 1000–3000 mAh, with a built-in protection circuit). The E290 includes a matching plug with wires. **Check the polarity** — see [Power and battery](#power-and-battery). |
-| *Optional:* passive piezo buzzer (+ 100 Ω resistor), or a small 8 Ω speaker with an NPN transistor | 1 | For audible alarms. See [Buzzer](#buzzer-optional). |
+| *Optional:* beeper — a passive piezo buzzer (+ 100 Ω resistor), or a small 8 Ω speaker with an NPN transistor | 1 | For audible alarms. See [Beeper](#beeper-optional). |
 | *Optional:* enclosure, cable gland (PG7 / M12 for 3–6 mm cable) | 1 | See [Enclosure](#enclosure). |
 | *Optional:* extension cable | | For longer probe runs: 3-core cable or a twisted pair from Cat5/Cat6 network cable. |
 
@@ -136,18 +136,19 @@ much more. Longer reading intervals and fewer reports give the longest battery l
 
 ---
 
-## Buzzer (optional)
+## Beeper (optional)
 
-The buzzer output is **GPIO47** (header **J3 pin 38**); the pin can be changed on the Notify tab.
-The firmware outputs a 2.7 kHz tone, so use a **passive** buzzer or a speaker — an "active" buzzer
-will only click.
+The beeper output is **GPIO47** (header **J3 pin 38**) by default. Another free pin can be chosen on
+the setup page: **Device → Advanced configuration → Beeper GPIO** (the list shows each pin's header
+position). The firmware outputs a 2.7 kHz tone, so use a **passive** piezo buzzer or a speaker — an
+"active" buzzer will only click.
 
-- **Passive piezo buzzer:** GPIO47 → 100 Ω → buzzer (+); buzzer (−) → GND (J2 pin 39).
+- **Passive piezo buzzer:** GPIO47 → 100 Ω → piezo (+); piezo (−) → GND (J2 pin 39).
 - **Small 8 Ω speaker:** needs a transistor driver; an ESP32 pin can't drive a speaker directly.
   GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
 
-Switch it on and set the volume on the setup page: **Notify → Buzzer**.
+Switch it on and set the volume on the setup page: **Notify → Beeper**.
 
 ---
 
