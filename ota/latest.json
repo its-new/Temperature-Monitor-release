@@ -1,13 +1,13 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "date": "2026-12-06",
-  "notes": "Remember me login; centred Updated time with the next reading (with seconds) underneath; \"New version available\" on the Status tab and the screen; Notify tab links to each service; Buzzer renamed Beeper; probe and beeper GPIOs on Device > Advanced configuration.",
+  "notes": "New Device tab setting: \"Remember me\" logins last 30 days or until logged out.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.0/tempmon-e290-v0.7.0.bin",
-      "size": 1228752,
-      "sha256": "1b0ab667c67d62ef38d64412d115af52007bd949aef3e07caf0969eb7b28924e",
-      "sig": "MEQCIBbjElE0Hk7Gf6aTq8iq1OJyfJJUbOiGKoO22lplYQS8AiAH/leVC3ZTyxxQR3/GkUvDd4trD3lvp531l4PAUgXI0g=="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.1/tempmon-e290-v0.7.1.bin",
+      "size": 1230208,
+      "sha256": "bc33ab8bb9bd16ce5d931075c4d6237e73da14cadfb8dc0c02ecc43cef5d216f",
+      "sig": "MEQCICIpxPGjMg8x3+oxPEvBkrL1CAbYqIlYd3pq4FxYQqDQAiABf+dCjkR9k1/uv/AL+oyM47NC88oRdBwFnZKnlsgX7w=="
     }
   }
 }

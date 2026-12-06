@@ -2,6 +2,11 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.7.1 — 2026-12-06
+
+- **"Remember me" logins last:** new setting on the Device tab, next to the login user name and
+  password: **30 days** (default) or **Until logged out** (no expiry). The login box shows which.
+
 ## v0.7.0 — 2026-12-06
 
 - **Remember me:** tick it when logging in to stay logged in on that browser for 30 days, even after

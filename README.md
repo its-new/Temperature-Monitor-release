@@ -297,8 +297,9 @@ at the device can stop an alarm). Click **Log in** (top right) and enter the **u
   always required.
 - Change both on the **Device** tab.
 - You stay logged in on that browser until you click **Log out** or don't use the page for 12 hours.
-- **Remember me on this browser:** tick it when logging in to stay logged in for 30 days, even
-  after the device restarts or sleeps in battery saver mode. The login box also fills in your user
+- **Remember me on this browser:** tick it when logging in to stay logged in, even after the device
+  restarts or sleeps in battery saver mode — for **30 days** (default) or **until you log out**,
+  set on the Device tab (**"Remember me" logins last**). The login box also fills in your user
   name next time. Log out to forget the browser; changing the password or a login reset (user
   button) forgets all remembered browsers.
 - Changing the password logs out all other browsers.
@@ -450,6 +451,7 @@ alerts), only when they fail. The log survives power cuts and deep sleep. **Clea
 | Low-battery alert / level | LiPo/Li-Ion only: alert when the battery drops below this voltage (default 3.50 V). |
 | Stay awake period | Battery saver only: minutes the device stays awake after a button wake-up or power-up (1–60, default 10). |
 | Setup page login | User name (required) and password (optional). Tick **Remove password** to clear it. |
+| "Remember me" logins last | **30 days** (default) or **Until logged out** (no expiry). Applies to browsers where **Remember me** was ticked at login; with "until logged out" they stay logged in until **Log out**, a password change or a login reset. Only use it on your own devices. |
 | Restart device | Reboots the device. |
 | **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: probes **GPIO17** (J2 pin 35), beeper **GPIO47** (J3 pin 38); **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
 
