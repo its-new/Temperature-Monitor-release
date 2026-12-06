@@ -1,6 +1,6 @@
 # ESP32 Temperature Monitor
 
-A Wi-Fi temperature monitor for ESP32 boards with an e-ink display. It reads up to two DS18B20
+A Wi-Fi temperature monitor for ESP32 boards with an e-ink or colour display. It reads up to two DS18B20
 probes, shows the readings on its screen, and alerts you by **email**, **ntfy push notification**,
 **SMS** (Textbelt) and/or a **beeper** when a temperature goes out of range or a probe fails. It
 can also send the current readings on a schedule (e.g. pool temperature every 6 hours), and run on
@@ -15,7 +15,7 @@ garages, basements, water heaters, indoor/outdoor temperature.
 | **Install the firmware** | **[Web installer](https://its-new.github.io/Temperature-Monitor-release/)** (Chrome or Edge, USB cable) |
 | **Build the hardware** | [Hardware guide](docs/hardware.md): parts list, wiring, probes, battery, enclosure |
 | **Downloads** | [Releases](https://github.com/its-new/Temperature-Monitor-release/releases) · [Changelog](CHANGELOG.md) |
-| **Supported board** | Heltec Vision Master E290 (more boards planned) |
+| **Supported boards** | Heltec Vision Master E290 (2.9" e-ink) · ESP32-2432S028 "Cheap Yellow Display" (2.8" colour touch screen, 1 or 2 USB ports) |
 
 > **Status:** early release (alpha) — see the release notes for what has been tested.
 
@@ -89,7 +89,8 @@ garages, basements, water heaters, indoor/outdoor temperature.
 | Build (`env`) | Board | Display | Status |
 |---|---|---|---|
 | `e290` | Heltec Vision Master E290 (ESP32-S3) | 2.9" black/white e-ink, 296 × 128 | Supported |
-| — | ESP32-2432S028 "Cheap Yellow Display" | 2.8" colour TFT | Planned |
+| `cyd2usb` | ESP32-2432S028 "Cheap Yellow Display" (CYD) with **2 USB ports** (micro-USB + USB-C) | 2.8" colour TFT (ST7789), 320 × 240, touch | New (alpha) |
+| `cyd` | ESP32-2432S028R "Cheap Yellow Display" with **1 micro-USB port** | 2.8" colour TFT (ILI9341), 320 × 240, touch | New (alpha, untested) |
 | — | Waveshare 4.2" e-paper + ESP32 | 400 × 300 e-ink | Planned |
 | — | Low-temperature 2.9" e-paper (outdoor) | 296 × 128 e-ink | Planned |
 
@@ -99,8 +100,13 @@ adapters include one).
 
 **Optional:**
 - A passive piezo buzzer or small speaker as a beeper for audible alarms.
-- A single-cell LiPo battery on the board's battery connector (charged over USB), or a USB power
-  bank, for battery use — see [Battery saver](#battery-saver).
+- E290 only: a single-cell LiPo battery on the board's battery connector (charged over USB), or a
+  USB power bank, for battery use — see [Battery saver](#battery-saver). The CYD's backlit screen
+  needs USB power all the time, so it has no battery saver.
+
+**Which board?** The E290's e-ink screen is readable in daylight, keeps its picture without power and
+can run on a battery. The CYD is cheaper, has a bright colour screen with a touch panel and a speaker
+connector, but needs USB power.
 
 The E290's LoRa radio is not used, and its antenna doesn't need to be connected (see [Wiring](#heltec-vision-master-e290)).
 
@@ -149,6 +155,36 @@ Device tab under **Advanced configuration**. The firmware outputs a 2.7 kHz tone
   GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
 
+### ESP32-2432S028 "Cheap Yellow Display" (CYD)
+
+Everything plugs into the connectors on the back — no soldering on the board itself. The probes go
+on **CN1** (4-pin JST 1.25 mm, often supplied with a cable), which has 3.3 V, GND and GPIO27:
+
+| CN1 pin | Signal | Connect to |
+|---|---|---|
+| **3.3V** | 3.3 V | Probe **red** (VDD) |
+| **IO27** | GPIO27 (probe data) | Probe **yellow** (DATA) |
+| **GND** | GND | Probe **black** (GND) |
+| IO22 | (free) | — |
+
+```
+CYD CN1 3.3V ──────┬──────────── Probe RED    (both probes)
+                   │
+                 [4.7 kΩ]   pull-up resistor
+                   │
+CYD CN1 IO27 ──────┴──────────── Probe YELLOW (both probes)
+
+CYD CN1 GND  ─────────────────── Probe BLACK  (both probes)
+```
+
+Check the labels printed next to the connector: the pin order of the supplied cable's colours
+varies. **Beeper:** plug a small speaker (8 Ω, about 0.5–2 W) into the 2-pin **SPEAK** connector:
+the board has its own amplifier on GPIO26, so no transistor is needed. **Power:** a 5 V USB adapter
+on either USB socket (the CYD has no battery charger).
+
+The CYD also has an RGB LED on the back, which this firmware lights **red** while an alarm or probe
+fault is active, and a light sensor (not used yet).
+
 ### Board buttons (E290)
 
 | Button | Use |
@@ -156,6 +192,14 @@ Device tab under **Advanced configuration**. The firmware outputs a 2.7 kHz tone
 | **User button** (GPIO21) | Read now (probes, battery, Wi-Fi signal, screen); silence the beeper; wake from battery saver sleep; hold for login reset or factory reset (see [Board button and resets](#board-button-and-resets)) |
 | **RST** | Restart |
 | **BOOT** | Only for flashing (hold while pressing RST if an upload won't connect) |
+
+### Board buttons and touch screen (CYD)
+
+| Button | Use |
+|---|---|
+| **Tap the screen** | Read now and silence the beeper (like a short press of BOOT) |
+| **BOOT** (GPIO0) | Short press: read now, silence the beeper. Hold 10 s: login reset; keep holding to 30 s: factory reset (see [Board button and resets](#board-button-and-resets)). Also used for flashing. |
+| **RST** | Restart |
 
 ---
 
@@ -167,9 +211,11 @@ The easiest way is the **web installer** — no software to install:
 
 1. Use **Chrome** or **Edge** on a Windows, Mac, Linux or ChromeOS computer (Android Chrome also
    works with a USB-C OTG cable). Safari, Firefox and iPhone/iPad can't talk to USB devices.
-2. Connect the board with a USB-C **data** cable (some cables only charge).
+2. Connect the board with a USB **data** cable (some cables only charge): USB-C on the E290, either
+   socket on the CYD.
 3. On the installer page, choose your board and click **Connect**, pick the board's port
-   (E290: "USB JTAG/serial debug unit"), then **Install**.
+   (E290: "USB JTAG/serial debug unit"; CYD: "USB Serial" / "CH340" — Windows may need the
+   [CH340 driver](https://www.wch-ic.com/downloads/CH341SER_EXE.html)), then **Install**.
    - **New board, or one running other firmware (e.g. Meshtastic):** choose **Erase device**.
    - **Re-installing over this firmware:** leave erase off to keep your settings (the installer
      rewrites the firmware but not the settings area).
@@ -186,7 +232,8 @@ the [releases page](https://github.com/its-new/Temperature-Monitor-release/relea
 
 ```bash
 pip install esptool
-esptool.py --chip esp32s3 write_flash 0x0 tempmon-e290-v0.6.1-full.bin
+esptool.py --chip esp32s3 write_flash 0x0 tempmon-e290-v0.6.1-full.bin     # E290
+esptool.py --chip esp32 write_flash 0x0 tempmon-cyd2usb-v0.8.0-full.bin     # CYD (2 USB)
 ```
 
 The `-full.bin` is a complete image for a **new board**: it also blanks the settings area, so a
@@ -225,17 +272,21 @@ again so you can fix the settings, while the device keeps retrying your network 
 
 ## The device screen
 
+The CYD shows the same information in colour on its 320 × 240 screen: a dark blue header, readings
+in black (**red** when too high, **blue** when too low), a red banner for a probe fault, and an
+amber bar for a new firmware version. With one probe, its icon sits beside the name and the reading
+is shown in extra-large digits, centred on the screen. The pictures below are the E290's e-ink screen.
+
 <p align="center">
 <img src="docs/images/screen-two-probes.png" width="440" alt="Screen with two probes: Freezer and Fridge readings, Updated time and next reading">
 <img src="docs/images/screen-one-probe.png" width="440" alt="Screen with one probe: large hot tub reading">
 </p>
 <p align="center">
 <img src="docs/images/screen-alarm-update.png" width="440" alt="Screen with a HIGH alarm, a probe fault and the new firmware notice">
-<img src="docs/images/screen-one-probe-24h.png" width="440" alt="Screen with one probe in 24-hour format and a short reading interval">
+<img src="docs/images/screen-one-probe-24h.png" width="440" alt="Screen with one probe in 24-hour format">
 </p>
 
-*Two probes · one probe · an alarm, a probe fault and the new-firmware notice · 24-hour clock with
-readings every few seconds (no "next" time). These images are drawn from the firmware's screen
+*Two probes · one probe · an alarm, a probe fault and the new-firmware notice · 24-hour clock. These images are drawn from the firmware's screen
 layout and fonts; the real panel looks the same in black on grey.*
 
 **Start-up:** after power-up or a restart the screen shows a thermometer, the name, the firmware
@@ -266,8 +317,8 @@ on the left, and the reading is centred on the screen. A badge on the right of t
 (simulation running).
 
 **Bottom of the screen:** `Updated 2:05:32 PM` (larger text, centred) — the time of the last
-reading, to the second, in 12- or 24-hour format (Device tab). With a reading interval of a minute
-or more the next reading is shown underneath in small text: `next 2:10:32 PM`. E-ink keeps showing
+reading, to the second, in 12- or 24-hour format (Device tab). The next reading is shown underneath in
+small text: `next 2:10:32 PM`. E-ink keeps showing
 the last image even with no power, so if the device stops (power cut, unplugged, crash) the time
 stops too: a "next" time in the past means the device isn't working. Until the clock has been set
 from the internet it shows `Last read 0h 3m after start` instead. For an alert when this happens, see
@@ -450,15 +501,17 @@ alerts), only when they fail. The log survives power cuts and deep sleep. **Clea
 | Display units | °F or °C, for the screen, page and notifications. |
 | Time format | 12-hour (`1:05:32 PM`) or 24-hour (`13:05:32`): screen, log, reports and web page. |
 | Rotate screen 180° | Turns the display upside down for mounting the other way up. |
-| Time zone | US zones and UTC. Used for log times and quiet hours. The clock is set from the internet automatically. |
-| Power mode | **Always on** (USB power) or **Battery saver** (deep sleep between readings). See [Battery saver](#battery-saver). |
+| Invert screen colours | CYD only: tick if the picture looks like a negative (white background shows black). Applies straight away. |
+| Screen brightness | CYD only: backlight 5–100 % (default 80 %), applied as you move the slider. |
+| Time zone | About 50 zones worldwide, grouped by region, with daylight saving built in. **Use this browser's time zone** picks yours. Not listed? Choose **Fixed offset from UTC** and type the hours (e.g. `5.5`, `-3`; no daylight saving), or **Custom POSIX time zone string** (e.g. `CET-1CEST,M3.5.0,M10.5.0/3`). Used for the screen, log times, reports and quiet hours. The clock itself is set from the internet automatically. |
+| Power mode | E290 only (the CYD has no Power section): **Always on** (USB power) or **Battery saver** (deep sleep between readings). See [Battery saver](#battery-saver). |
 | Power source | **USB power adapter**, **USB power bank**, or **LiPo/Li-Ion battery connected to the board's battery connector**. See [Power source and battery level](#power-source-and-battery-level). |
 | Low-battery alert / level | LiPo/Li-Ion only: alert when the battery drops below this voltage (default 3.50 V). |
 | Stay awake period | Battery saver only: minutes the device stays awake after a button wake-up or power-up (1–60, default 10). |
 | Setup page login | User name (required) and password (optional). Tick **Remove password** to clear it. |
 | "Remember me" logins last | **30 days** (default) or **Until logged out** (no expiry). Applies to browsers where **Remember me** was ticked at login; with "until logged out" they stay logged in until **Log out**, a password change or a login reset. Only use it on your own devices. |
 | Restart device | Reboots the device. |
-| **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: probes **GPIO17** (J2 pin 35), beeper **GPIO47** (J3 pin 38); **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
+| **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: E290 probes **GPIO17** (J2 pin 35), beeper **GPIO47** (J3 pin 38); CYD probes **GPIO27** (CN1), beeper **GPIO26** (speaker connector). **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
 
 ### Update tab
 
@@ -478,8 +531,8 @@ Shows the installed firmware version and checks for new releases. See
 
 ## Setting up notifications
 
-All tests use the settings on the page (they are saved first). Each channel can be tested at most
-once every 30 seconds. A test shows the actual result — e.g. "login failed", "can't reach server",
+All tests use the settings on the page (they are saved first). Each channel that sends a message can
+be tested at most once every 30 seconds; the beeper can be tested as often as you like. A test shows the actual result — e.g. "login failed", "can't reach server",
 "recipient rejected" — so you can fix problems immediately.
 
 Messages that can't be sent are retried after 30 seconds, 2 minutes and 10 minutes. If Wi-Fi is
@@ -760,6 +813,8 @@ Notes:
 
 ## Battery saver
 
+*E290 only* — the CYD's backlit screen needs USB power, so its setup page has no Power section.
+
 For running on a battery or USB power bank, tick **Battery saver** under the reading interval on
 the **Probes** tab (or set **Device → Power mode → Battery saver**). The ESP32 then deep-sleeps
 between readings and draws very little power; the e-ink screen keeps showing the last reading
@@ -912,13 +967,15 @@ shows HIGH, your phone/email receives the [TEST] alarm, and the Log lists it. Th
 
 ## Board button and resets
 
-The board's **user button** (E290: GPIO21 — not RST or BOOT):
+The board's **user button** (E290: GPIO21 — not RST or BOOT; CYD: the **BOOT** button, and a tap
+on the screen works like a short press):
 
 | Action | Result |
 |---|---|
 | **Short press** | **Reads now:** re-scans and reads the probes, measures the battery, shows the current Wi-Fi signal (no smoothing) and updates the screen, as if the reading timer had run out. The reading timer restarts from the press, so the next reading is one interval later. Handy when testing, checking signal strength or the battery level. Also silences the beeper. In battery saver mode a press **wakes the device** for setup (see [Battery saver](#battery-saver)) and, while awake, restarts the stay-awake period. |
 | **Hold 10 seconds** while running | **Login reset:** user name becomes `admin` with no password, all browsers are logged out, and the screen shows "Login reset". Wi-Fi and all other settings are kept. |
-| **Hold while powering up**, and keep holding **10 seconds** | **Factory reset:** erases *everything* — Wi-Fi, probe names, limits, calibration, notification settings and the log — then restarts in setup mode (`TempMon-XXXX`). The screen shows a warning first; release the button before 10 seconds to cancel. |
+| **Hold while powering up**, and keep holding **10 seconds** (E290) | **Factory reset:** erases *everything* — Wi-Fi, probe names, limits, calibration, notification settings and the log — then restarts in setup mode (`TempMon-XXXX`). The screen shows a warning first; release the button before 10 seconds to cancel. |
+| **CYD: keep holding BOOT for 30 seconds** while running | **Factory reset** (as above). After 10 seconds the screen shows "Login reset" and offers to erase everything; release then to keep your settings. (Holding BOOT at power-up would start the chip's download mode instead.) |
 
 ---
 
@@ -965,6 +1022,9 @@ The board's **user button** (E290: GPIO21 — not RST or BOOT):
 | Battery shows about 4.2 V (100 %) with no battery | Normal on USB: the charger holds the battery connector at 4.2 V. |
 | Device on a power bank keeps going dead | The power bank switches itself off at low current. Use one with an always-on / trickle mode, or a LiPo on the board. |
 | Screen shows `Last read 0h 3m after start` | The clock hasn't been set from the internet yet (no Wi-Fi or internet). |
+| CYD: picture looks like a negative (white background shows black) | **Device → Invert screen colours.** Or you installed the firmware for the other CYD version (1 vs 2 USB ports): reinstall the right one. |
+| CYD: screen stays black | Backlight off: check **Device → Screen brightness**. If it never lit up, the board may be a variant with the backlight on another pin — please open an issue. |
+| CYD: tapping the screen does nothing | The touch panel's signal is read without calibration; press **BOOT** instead and report the board version in an issue. |
 
 ---
 

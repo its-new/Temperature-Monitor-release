@@ -1,7 +1,8 @@
 # Hardware guide
 
 Everything you need to build a Temperature Monitor with the **Heltec Vision Master E290**: parts,
-wiring, probe placement, battery and enclosure. When the hardware is ready, install the firmware
+wiring, probe placement, battery and enclosure. Using an **ESP32-2432S028 "Cheap Yellow Display"**
+instead? See [Cheap Yellow Display (CYD)](#cheap-yellow-display-cyd). When the hardware is ready, install the firmware
 with the [web installer](https://its-new.github.io/Temperature-Monitor-release/) and follow
 [First-time setup](../README.md#first-time-setup).
 
@@ -13,6 +14,7 @@ with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
 - [Beeper (optional)](#beeper-optional)
 - [Enclosure](#enclosure)
 - [Checklist before powering up](#checklist-before-powering-up)
+- [Cheap Yellow Display (CYD)](#cheap-yellow-display-cyd)
 
 ---
 
@@ -177,3 +179,59 @@ Switch it on and set the volume on the setup page: **Notify → Beeper**.
 Then install the firmware with the
 [web installer](https://its-new.github.io/Temperature-Monitor-release/) and continue with
 [First-time setup](../README.md#first-time-setup).
+
+---
+
+## Cheap Yellow Display (CYD)
+
+The **ESP32-2432S028** ("Cheap Yellow Display") is an ESP32 with a 2.8" 320 × 240 colour touch
+screen, a speaker amplifier and an RGB LED on one board. It needs **USB power all the time** (its
+backlit screen goes dark without power, so there is no battery saver).
+
+There are two versions; pick the matching firmware in the web installer:
+
+| Version | How to tell | Firmware |
+|---|---|---|
+| ESP32-2432S028 with **2 USB ports** | A micro-USB **and** a USB-C socket | `cyd2usb` |
+| ESP32-2432S028R with **1 USB port** | Only a micro-USB socket | `cyd` |
+
+### Parts
+
+| Part | Qty | Notes |
+|---|---|---|
+| ESP32-2432S028 / ESP32-2432S028R | 1 | Usually sold with a 4-pin **JST 1.25 mm** cable for its connectors. |
+| DS18B20 probe(s) and one **4.7 kΩ** resistor | 1–2 / 1 | As for the E290 (see [Parts list](#parts-list)). |
+| 4-pin JST 1.25 mm cable | 1 | For **CN1** — usually included. Or crimp/solder your own. |
+| *Optional:* small speaker, 8 Ω, 0.5–2 W, with a 2-pin JST 1.25 mm plug | 1 | For the beeper. Plugs straight into the **SPEAK** connector. |
+| USB cable and 5 V adapter | 1 | Micro-USB, or USB-C on the 2-port version. |
+
+### Wiring
+
+The probes go on **CN1**, which has everything they need: 3.3 V, GND and GPIO27.
+
+| CN1 pin | Connect to |
+|---|---|
+| **3.3V** | Probe **red** (VDD) + one end of the 4.7 kΩ resistor |
+| **IO27** | Probe **yellow** (DATA) + the other end of the 4.7 kΩ resistor |
+| **GND** | Probe **black** (GND) |
+| IO22 | not used |
+
+Go by the labels printed on the board next to CN1, not by the colours of the supplied cable — they
+vary between sellers. A small screw-terminal block or a piece of perfboard at the end of the CN1
+cable makes it easy to connect both probes and the resistor.
+
+**Beeper:** plug the speaker into **SPEAK**. Then on the setup page: **Notify → Beeper → Use the
+beeper**, and try **Save & test beeper**. The beeper GPIO (26) is already set.
+
+**RGB LED:** lights **red** while an alarm or a probe fault is active.
+
+**Buttons and touch:** tap the screen or press **BOOT** to read the probes now (and silence an alarm).
+Hold **BOOT** 10 seconds for a login reset, 30 seconds to erase all settings.
+
+### Checklist (CYD)
+
+- [ ] Probe wires on CN1: red → 3.3V, yellow → IO27, black → GND (check the board's labels)
+- [ ] 4.7 kΩ between 3.3V and IO27
+- [ ] Firmware for the right version (1 or 2 USB ports)
+- [ ] If the colours look like a negative: **Device → Invert screen colours**
+

@@ -1,13 +1,25 @@
 {
-  "version": "0.7.2",
+  "version": "0.8.0",
   "date": "2026-12-06",
-  "notes": "Screen header: battery icon and level, then Wi-Fi signal bars next to the hostname. A press of the user button reads everything now. One probe: temperature centred.",
+  "notes": "Adds the CYD (ESP32-2432S028) colour touch display. One probe: larger centred reading. 'Next' reading time always shown. Beeper test without waiting. Time zones for any region.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.2/tempmon-e290-v0.7.2.bin",
-      "size": 1231008,
-      "sha256": "8aec0da777f5af747bb20b41a4611f449c987a48945b8db6720c0706be7a942d",
-      "sig": "MEUCIBrxXgAUeSblUxczUFtdCeWF5pxQg5VswZ1Yd1rMqpfNAiEAmIo7xbA6qMKJzjCNGTyBJjuybHVZz8jsdAv7/D13gHE="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/e290/tempmon-e290-v0.8.0.bin",
+      "size": 1240560,
+      "sha256": "e9219e94766693bb44ed6d8df92de44d4c40519411f5a80df30548d51188d0ef",
+      "sig": "MEUCIDPBVzwchhzVan1DqfUYZsfeLIvcQR0lOlYo90llZAy9AiEAxkoUY7P1hHuKcWvx1v1KupoJ7uzRfQ49YYUQfhd66bc="
+    },
+    "cyd2usb": {
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/cyd2usb/tempmon-cyd2usb-v0.8.0.bin",
+      "size": 1354960,
+      "sha256": "88df76617e311392831df1b8aee6f0872f226cf884c74da70d0fd2ed51874729",
+      "sig": "MEQCIHaKW2vsmPuXqr72oHYJDNDFwlvlqkNw58+T0+7qxtV6AiBzuKGQEuLraLw8jrXitMs/xGMYVML0lEJVr9TR6pKy9g=="
+    },
+    "cyd": {
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/cyd/tempmon-cyd-v0.8.0.bin",
+      "size": 1355008,
+      "sha256": "7c4cb95e725d6c96b1562ec5d4a739403f227587725f0d2acec453894eae81d3",
+      "sig": "MEUCIDFAjxlGmACXLiFjSrsdYSSoKSQXmNplgifBJAVNWC74AiEAgxkofXZqY8ajGF0o95wB42F2/FmE50fNK2uNIVeWRGg="
     }
   }
 }

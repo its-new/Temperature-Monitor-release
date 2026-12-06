@@ -7,7 +7,8 @@ component is licensed under its own terms, which apply to that component.
 |---|---|---|
 | [Arduino core for the ESP32](https://github.com/espressif/arduino-esp32) | Board support, Wi-Fi, web server, HTTP, updates | LGPL-2.1 |
 | [ESP-IDF](https://github.com/espressif/esp-idf) (incl. FreeRTOS, lwIP, mbedTLS) | Operating system, networking, TLS, signature checks | Apache-2.0 (FreeRTOS: MIT; lwIP: BSD) |
-| [heltec-eink-modules](https://github.com/todd-herbert/heltec-eink-modules) by Todd Herbert | E-ink display driver | No license stated by the author; includes GFX_Root |
+| [LovyanGFX](https://github.com/lovyan03/LovyanGFX) (CYD builds only) | Colour screen driver and fonts | FreeBSD (BSD-2-Clause); bundled fonts under their own permissive or GPL-with-font-exception terms |
+| [heltec-eink-modules](https://github.com/todd-herbert/heltec-eink-modules) by Todd Herbert | E-ink display driver (E290 builds only) | No license stated by the author; includes GFX_Root |
 | [GFX_Root](https://github.com/ZinggJM/GFX_Root) by Jean-Marc Zingg (in heltec-eink-modules) | Drawing functions | GPL-3.0 |
 | [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) fonts (FreeSans, from GNU FreeFont) | Screen fonts | BSD (library); GPL-3.0 with font exception (fonts) |
 | [DallasTemperature](https://github.com/milesburton/Arduino-Temperature-Control-Library) | DS18B20 probes | LGPL-2.1 |

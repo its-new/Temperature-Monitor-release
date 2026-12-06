@@ -2,6 +2,25 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.8.0 — 2026-12-06
+
+- **New board: ESP32-2432S028 "Cheap Yellow Display" (CYD)**, 2.8" colour touch screen — both the
+  2 USB ports version (`cyd2usb`) and the 1 micro-USB version (`cyd`, not yet tested on a real
+  board). Probes on CN1 (GPIO27), beeper = a speaker on the SPEAK connector, RGB LED red during an
+  alarm, tap the screen or press BOOT to read now. Screen brightness and colour inversion on the
+  Device tab. USB power only (no battery saver).
+- Web installer: choose your CYD version.
+- CYD with one probe: the icon sits beside the probe name and the reading is shown in large digits,
+  centred on the screen.
+- The setup page only shows what the board has (e.g. no Power section on the CYD), and names the
+  board's button correctly.
+- The next reading time is now always shown under "Updated" (before, only with readings a minute
+  or more apart).
+- **Time zones worldwide:** about 50 zones grouped by region (with daylight saving), a button to use
+  your browser's time zone, a fixed UTC offset you type in, or any POSIX time zone string.
+- The beeper test can be repeated straight away (other tests still wait 30 seconds, so messages
+  aren't sent too often).
+
 ## v0.7.2 — 2026-12-06
 
 - **Screen header:** Wi-Fi signal bars on every screen (next to the hostname), and a battery icon

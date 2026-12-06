@@ -37,8 +37,13 @@
   <label for="board">Board</label>
   <select id="board">
    <option value="e290">Heltec Vision Master E290 (2.9" e-ink)</option>
+   <option value="cyd2usb">ESP32-2432S028 "Cheap Yellow Display", 2 USB ports (2.8" colour touch screen)</option>
+   <option value="cyd">ESP32-2432S028R "Cheap Yellow Display", 1 micro-USB port (2.8" colour touch screen)</option>
   </select>
   <p class="ver" id="ver">Loading version…</p>
+  <p class="muted only-cyd">Not sure which CYD you have? Count the USB sockets: two (micro-USB and USB-C) &rarr; the
+   2 USB ports version; one micro-USB &rarr; the 1-port version. If the colours look wrong after installing, see
+   <b>Device &rarr; Invert screen colours</b> on the setup page.</p>
 
   <h2>2. Connect and install</h2>
   <p id="unsupported" class="warn" style="display:none">This browser can't talk to USB devices.
@@ -50,17 +55,21 @@
    <span slot="not-allowed">The page must be opened over https.</span>
   </esp-web-install-button>
   <ol class="muted" style="margin-top:16px">
-   <li>Connect the board with a USB-C <b>data</b> cable (some cables only charge).</li>
-   <li>Click <b>Connect &amp; install</b> and choose the board's port (usually “USB JTAG/serial debug unit”).</li>
-   <li><b>New board, or one running other firmware (e.g. Meshtastic):</b> choose <b>Erase device</b>.
+   <li class="only-e290">Connect the board with a USB-C <b>data</b> cable (some cables only charge).</li>
+   <li class="only-cyd">Connect the board with a USB <b>data</b> cable (some cables only charge), to either USB socket.</li>
+   <li class="only-e290">Click <b>Connect &amp; install</b> and choose the board's port (usually “USB JTAG/serial debug unit”).</li>
+   <li class="only-cyd">Click <b>Connect &amp; install</b> and choose the board's port (usually “USB Serial” or “CH340”).
+     No port listed? Install the free <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH340 driver</a>
+     (Windows; <a href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">Mac</a> if needed) and try again.</li>
+   <li><b>New board, or one running other firmware (e.g. Meshtastic or a demo):</b> choose <b>Erase device</b>.
      <b>Updating this firmware:</b> don't erase, and your settings are kept.</li>
    <li>Wait about a minute. When it says the installation is complete, unplug and replug the USB
      cable (or press <b>RST</b>).</li>
   </ol>
   <p class="warn"><b>Board not found or “Failed to connect”?</b> Hold the <b>BOOT</b> button while plugging in
-   the USB cable, then click Connect &amp; install again. Close other programs using the port
-   (serial monitors, the Meshtastic web client, other installer tabs). Devices in Battery saver mode:
-   press the user button first to wake them.</p>
+   the USB cable (CYD: hold <b>BOOT</b>, press and release <b>RST</b>, then release BOOT), then click Connect &amp;
+   install again. Close other programs using the port (serial monitors, the Meshtastic web client, other
+   installer tabs).<span class="only-e290"> Devices in Battery saver mode: press the user button first to wake them.</span></p>
  </div>
 
  <div class="card">
@@ -93,6 +102,10 @@
   try{const r=await fetch(m,{cache:'no-store'});const j=await r.json();ver.textContent='Firmware version '+j.version;}
   catch(e){ver.textContent='';}}
  sel.onchange=show;show();
+ function boardText(){const cyd=sel.value.startsWith('cyd');
+  document.querySelectorAll('.only-cyd').forEach(e=>e.style.display=cyd?'':'none');
+  document.querySelectorAll('.only-e290').forEach(e=>e.style.display=cyd?'none':'')}
+ sel.addEventListener('change',boardText);boardText();
 </script>
 </body>
 </html>
