@@ -4,8 +4,13 @@ All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
 ## v0.7.2 — 2026-12-06
 
-- **Screen header:** Wi-Fi signal bars on every screen, and a battery icon next to the battery
-  level when running from a LiPo/Li-Ion battery.
+- **Screen header:** Wi-Fi signal bars on every screen (next to the hostname), and a battery icon
+  with the battery level to their left when running from a LiPo/Li-Ion battery.
+- **User button reads now:** each short press re-scans and reads the probes, measures the battery,
+  shows the current Wi-Fi signal and updates the screen, as if the reading timer had run out. The
+  reading timer restarts from the press. (It still silences the beeper and wakes the device in
+  battery saver mode.)
+- **One probe:** the temperature is centred on the screen.
 
 ## v0.7.1 — 2026-12-06
 

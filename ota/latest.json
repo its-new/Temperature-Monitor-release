@@ -1,13 +1,13 @@
 {
   "version": "0.7.2",
   "date": "2026-12-06",
-  "notes": "Screen header: Wi-Fi signal bars on every screen, and a battery icon next to the battery level on LiPo/Li-Ion power.",
+  "notes": "Screen header: battery icon and level, then Wi-Fi signal bars next to the hostname. A press of the user button reads everything now. One probe: temperature centred.",
   "builds": {
     "e290": {
       "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.2/tempmon-e290-v0.7.2.bin",
-      "size": 1230784,
-      "sha256": "fd60d28252b9601bce2a2de11828a41d525733d904b99c952ebfff46c78fd01f",
-      "sig": "MEYCIQDpwBYOacElFzMgegem4DlVoBwM9WDEVOutcg61boGPpQIhANjJq0dYdrM/kP+7LQLi+LZOeOsuNJmiCDEZqdHYPNUs"
+      "size": 1231008,
+      "sha256": "8aec0da777f5af747bb20b41a4611f449c987a48945b8db6720c0706be7a942d",
+      "sig": "MEUCIBrxXgAUeSblUxczUFtdCeWF5pxQg5VswZ1Yd1rMqpfNAiEAmIo7xbA6qMKJzjCNGTyBJjuybHVZz8jsdAv7/D13gHE="
     }
   }
 }

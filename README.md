@@ -153,7 +153,7 @@ Device tab under **Advanced configuration**. The firmware outputs a 2.7 kHz tone
 
 | Button | Use |
 |---|---|
-| **User button** (GPIO21) | Silence the beeper; wake from battery saver sleep; hold for login reset or factory reset (see [Board button and resets](#board-button-and-resets)) |
+| **User button** (GPIO21) | Read now (probes, battery, Wi-Fi signal, screen); silence the beeper; wake from battery saver sleep; hold for login reset or factory reset (see [Board button and resets](#board-button-and-resets)) |
 | **RST** | Restart |
 | **BOOT** | Only for flashing (hold while pressing RST if an upload won't connect) |
 
@@ -242,13 +242,13 @@ layout and fonts; the real panel looks the same in black on grey.*
 version and "Starting..." until the first reading (a few seconds). Waking from battery-saver sleep
 doesn't show it.
 
-**Header line:** device name on the left; on the right:
+**Header line:** device name on the left; on the right, from left to right:
 
+- **Battery icon and level** (`80%`, or `LOW BATT` with an empty battery), only when the Device
+  tab's power source is a LiPo/Li-Ion battery on the board's battery connector.
 - **Wi-Fi signal bars** (0–4). They only change when the signal moves clearly past a step, so small
   ups and downs don't redraw the screen. With no Wi-Fi connection the bars are empty. In battery
   saver mode Wi-Fi is only on briefly, so the bars show the signal from the last connection.
-- **Battery icon and level** (`80%`, or `LOW BATT` with an empty battery), only when the Device
-  tab's power source is a LiPo/Li-Ion battery on the board's battery connector.
 - The device's network address (`name.local`), or `Setup: TempMon-XXXX 192.168.4.1` while the
   setup network is open, or `Asleep - press button` while asleep in battery saver mode.
 
@@ -262,7 +262,7 @@ doesn't show it.
 
 Each probe shows its **icon** and **name** and the temperature in large digits, in the unit chosen
 on the Device tab. With two probes the icon is small, before the name; with one probe it is large,
-to the left of the reading. A badge on the right of the name shows **HIGH**, **LOW** or **SIM**
+on the left, and the reading is centred on the screen. A badge on the right of the name shows **HIGH**, **LOW** or **SIM**
 (simulation running).
 
 **Bottom of the screen:** `Updated 2:05:32 PM` (larger text, centred) — the time of the last
@@ -916,7 +916,7 @@ The board's **user button** (E290: GPIO21 — not RST or BOOT):
 
 | Action | Result |
 |---|---|
-| **Short press** | Silences the beeper. In battery saver mode, **wakes the device** for setup (see [Battery saver](#battery-saver)). |
+| **Short press** | **Reads now:** re-scans and reads the probes, measures the battery, shows the current Wi-Fi signal (no smoothing) and updates the screen, as if the reading timer had run out. The reading timer restarts from the press, so the next reading is one interval later. Handy when testing, checking signal strength or the battery level. Also silences the beeper. In battery saver mode a press **wakes the device** for setup (see [Battery saver](#battery-saver)) and, while awake, restarts the stay-awake period. |
 | **Hold 10 seconds** while running | **Login reset:** user name becomes `admin` with no password, all browsers are logged out, and the screen shows "Login reset". Wi-Fi and all other settings are kept. |
 | **Hold while powering up**, and keep holding **10 seconds** | **Factory reset:** erases *everything* — Wi-Fi, probe names, limits, calibration, notification settings and the log — then restarts in setup mode (`TempMon-XXXX`). The screen shows a warning first; release the button before 10 seconds to cancel. |
 
