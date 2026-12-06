@@ -242,10 +242,15 @@ layout and fonts; the real panel looks the same in black on grey.*
 version and "Starting..." until the first reading (a few seconds). Waking from battery-saver sleep
 doesn't show it.
 
-**Header line:** device name on the left; on the right, the device's network address
-(`name.local`), or `Setup: TempMon-XXXX 192.168.4.1` while the setup network is open. With a LiPo
-battery it starts with the battery level (`80%`, or `LOW BATT`); in battery saver mode while asleep
-it shows `Asleep - press button`.
+**Header line:** device name on the left; on the right:
+
+- **Wi-Fi signal bars** (0–4). They only change when the signal moves clearly past a step, so small
+  ups and downs don't redraw the screen. With no Wi-Fi connection the bars are empty. In battery
+  saver mode Wi-Fi is only on briefly, so the bars show the signal from the last connection.
+- **Battery icon and level** (`80%`, or `LOW BATT` with an empty battery), only when the Device
+  tab's power source is a LiPo/Li-Ion battery on the board's battery connector.
+- The device's network address (`name.local`), or `Setup: TempMon-XXXX 192.168.4.1` while the
+  setup network is open, or `Asleep - press button` while asleep in battery saver mode.
 
 **Probe area:**
 

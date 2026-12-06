@@ -1,13 +1,13 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.2",
   "date": "2026-12-06",
-  "notes": "New Device tab setting: \"Remember me\" logins last 30 days or until logged out.",
+  "notes": "Screen header: Wi-Fi signal bars on every screen, and a battery icon next to the battery level on LiPo/Li-Ion power.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.1/tempmon-e290-v0.7.1.bin",
-      "size": 1230208,
-      "sha256": "bc33ab8bb9bd16ce5d931075c4d6237e73da14cadfb8dc0c02ecc43cef5d216f",
-      "sig": "MEQCICIpxPGjMg8x3+oxPEvBkrL1CAbYqIlYd3pq4FxYQqDQAiABf+dCjkR9k1/uv/AL+oyM47NC88oRdBwFnZKnlsgX7w=="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.7.2/tempmon-e290-v0.7.2.bin",
+      "size": 1230784,
+      "sha256": "fd60d28252b9601bce2a2de11828a41d525733d904b99c952ebfff46c78fd01f",
+      "sig": "MEYCIQDpwBYOacElFzMgegem4DlVoBwM9WDEVOutcg61boGPpQIhANjJq0dYdrM/kP+7LQLi+LZOeOsuNJmiCDEZqdHYPNUs"
     }
   }
 }
