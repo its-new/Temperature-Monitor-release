@@ -118,6 +118,10 @@ The E290's LoRa radio is not used, and its antenna doesn't need to be connected 
 
 Use the 2 × 20 header. Pin numbers below are Heltec's header numbering (J2 = odd row, J3 = even row).
 
+> **Note:** Heltec's "HT-VME290 pin map" PDF wrongly labels J2 pins 3, 5 and 7 as 44, 43 and 17 (every
+> other pin number on it is correct). Go by the socket position: GPIO39 is **J2 pin 3** and GPIO38 is
+> **J2 pin 5**.
+
 | E290 header pin | Signal | Connect to |
 |---|---|---|
 | **J2 pin 17** (or pin 1) | 3.3 V | Probe **red** (VDD) |
@@ -146,13 +150,15 @@ E290 GND (J2-39) ─────────────────── Probe
 
 ### Beeper (optional)
 
-The beeper output is **GPIO47** (header **J3 pin 38**) by default; the pin can be changed on the
-Device tab under **Advanced configuration**. The firmware outputs a 2.7 kHz tone, so use a
+The beeper output is **GPIO38** (header **J2 pin 5**, shared with the QuickLink SCL line) by default;
+the pin can be changed on the Device tab under **Advanced configuration**. (Firmware before v0.8.1
+used GPIO47, J3 pin 38. A device set up on older firmware keeps its saved beeper GPIO; press
+**Restore project defaults** there, or factory reset, to move it to GPIO38.) The firmware outputs a 2.7 kHz tone, so use a
 **passive** piezo buzzer or a speaker — an "active" buzzer will only click.
 
-- **Passive piezo buzzer:** GPIO47 → 100 Ω → piezo (+); piezo (−) → GND.
+- **Passive piezo buzzer:** GPIO38 (J2 pin 5) → 100 Ω → piezo (+); piezo (−) → GND.
 - **Small 8 Ω speaker:** needs a transistor driver; an ESP32 pin cannot drive a speaker directly.
-  GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
+  GPIO38 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
 
 ### ESP32-2432S028 "Cheap Yellow Display" (CYD)
@@ -511,7 +517,7 @@ alerts), only when they fail. The log survives power cuts and deep sleep. **Clea
 | Setup page login | User name (required) and password (optional). Tick **Remove password** to clear it. |
 | "Remember me" logins last | **30 days** (default) or **Until logged out** (no expiry). Applies to browsers where **Remember me** was ticked at login; with "until logged out" they stay logged in until **Log out**, a password change or a login reset. Only use it on your own devices. |
 | Restart device | Reboots the device. |
-| **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: E290 probes **GPIO17** (J2 pin 35), beeper **GPIO47** (J3 pin 38); CYD probes **GPIO27** (CN1), beeper **GPIO26** (speaker connector). **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
+| **Advanced configuration** (closed by default) | **Probe data GPIO** and **Beeper GPIO**. Only pins that are free on the board's headers are offered, each with its header position. Defaults: E290 probes **GPIO17** (J2 pin 35), beeper **GPIO38** (J2 pin 5); CYD probes **GPIO27** (CN1), beeper **GPIO26** (speaker connector). **Restore project defaults** puts them back. Check your wiring before changing them. Changing the probe GPIO restarts the device. |
 
 ### Update tab
 

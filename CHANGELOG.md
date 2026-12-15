@@ -2,6 +2,15 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.8.1 — 2026-12-15
+
+- **E290: the beeper now defaults to GPIO38** (header **J2 pin 5**, shared with QuickLink SCL)
+  instead of GPIO47 (J3 pin 38). A device already set up keeps its saved beeper GPIO; use
+  **Device → Advanced configuration → Restore project defaults** (or a factory reset) to move it to
+  GPIO38. GPIO47 can still be chosen.
+- Docs: Heltec's "HT-VME290 pin map" PDF wrongly labels J2 pins 3, 5 and 7 as 44, 43 and 17. Go by
+  the socket position: GPIO39 is J2 pin 3, GPIO38 is J2 pin 5.
+
 ## v0.8.0 — 2026-12-06
 
 - **New board: ESP32-2432S028 "Cheap Yellow Display" (CYD)**, 2.8" colour touch screen — both the

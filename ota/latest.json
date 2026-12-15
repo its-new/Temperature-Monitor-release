@@ -1,25 +1,25 @@
 {
-  "version": "0.8.0",
-  "date": "2026-12-06",
-  "notes": "Adds the CYD (ESP32-2432S028) colour touch display. One probe: larger centred reading. 'Next' reading time always shown. Beeper test without waiting. Time zones for any region.",
+  "version": "0.8.1",
+  "date": "2026-12-15",
+  "notes": "E290: the beeper now defaults to GPIO38 (J2 pin 5). Devices already set up keep their beeper GPIO.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/e290/tempmon-e290-v0.8.0.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/e290/tempmon-e290-v0.8.1.bin",
       "size": 1240560,
-      "sha256": "e9219e94766693bb44ed6d8df92de44d4c40519411f5a80df30548d51188d0ef",
-      "sig": "MEUCIDPBVzwchhzVan1DqfUYZsfeLIvcQR0lOlYo90llZAy9AiEAxkoUY7P1hHuKcWvx1v1KupoJ7uzRfQ49YYUQfhd66bc="
+      "sha256": "dab8fbeb10e8b7e817d11a1b97178604d3139110b965c24c93c3e385c77d3fd8",
+      "sig": "MEYCIQDNJsffdO/qZqX6WQC3/TJPaEGDH6YYWDenFMlGMNipwgIhAKzYjm/ZiC0pjOh3ZR+14hoAib/RQSymEJReQ25kA8/v"
     },
     "cyd2usb": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/cyd2usb/tempmon-cyd2usb-v0.8.0.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/cyd2usb/tempmon-cyd2usb-v0.8.1.bin",
       "size": 1354960,
-      "sha256": "88df76617e311392831df1b8aee6f0872f226cf884c74da70d0fd2ed51874729",
-      "sig": "MEQCIHaKW2vsmPuXqr72oHYJDNDFwlvlqkNw58+T0+7qxtV6AiBzuKGQEuLraLw8jrXitMs/xGMYVML0lEJVr9TR6pKy9g=="
+      "sha256": "5fe901a0a5cd276b93e501962de7bbf4ba66dc3837e1ffeb2b2fd10ca1cccfc2",
+      "sig": "MEYCIQD0WFUkc9T9DCUB0pQnPY/Fa00yzVf8AUZfufvAljcn/wIhAOgyTlfj2AlE6FItuVusq/hU1oczMg8Fqq3FW8gwGJHB"
     },
     "cyd": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.0/cyd/tempmon-cyd-v0.8.0.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/cyd/tempmon-cyd-v0.8.1.bin",
       "size": 1355008,
-      "sha256": "7c4cb95e725d6c96b1562ec5d4a739403f227587725f0d2acec453894eae81d3",
-      "sig": "MEUCIDFAjxlGmACXLiFjSrsdYSSoKSQXmNplgifBJAVNWC74AiEAgxkofXZqY8ajGF0o95wB42F2/FmE50fNK2uNIVeWRGg="
+      "sha256": "ac15ffe045ef2820cfc6e7356722170c27765ac18e178209ba011552f74f017e",
+      "sig": "MEUCIQDhDs1HSGKS6MB/5SAH+v0+1zQh3BgNOQKqKlAg/ucWdgIga6vTd2iWT4sAgkdiJxePAORBg9omYLDI3MDTBS8T+1E="
     }
   }
 }

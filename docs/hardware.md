@@ -46,6 +46,10 @@ with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
 The E290 has a **2 × 20 female header**. Heltec numbers the pins on two connectors: **J2** (one
 row) and **J3** (the other row).
 
+> **Note:** Heltec's "HT-VME290 pin map" PDF wrongly labels J2 pins 3, 5 and 7 as 44, 43 and 17
+> (every other pin number on it is correct). Go by the socket position: GPIO39 is **J2 pin 3** and
+> GPIO38 is **J2 pin 5**.
+
 | E290 header pin | Signal | Probe wire (usual colours) |
 |---|---|---|
 | **J2 pin 17** (or J2 pin 1) | 3.3 V | **Red** (VDD) |
@@ -140,14 +144,16 @@ much more. Longer reading intervals and fewer reports give the longest battery l
 
 ## Beeper (optional)
 
-The beeper output is **GPIO47** (header **J3 pin 38**) by default. Another free pin can be chosen on
+The beeper output is **GPIO38** (header **J2 pin 5**, shared with QuickLink SCL) by default
+(firmware before v0.8.1: GPIO47, J3 pin 38 — a device set up then keeps it until you press
+**Restore project defaults**). Another free pin can be chosen on
 the setup page: **Device → Advanced configuration → Beeper GPIO** (the list shows each pin's header
 position). The firmware outputs a 2.7 kHz tone, so use a **passive** piezo buzzer or a speaker — an
 "active" buzzer will only click.
 
-- **Passive piezo buzzer:** GPIO47 → 100 Ω → piezo (+); piezo (−) → GND (J2 pin 39).
+- **Passive piezo buzzer:** GPIO38 (J2 pin 5) → 100 Ω → piezo (+); piezo (−) → GND (J2 pin 39).
 - **Small 8 Ω speaker:** needs a transistor driver; an ESP32 pin can't drive a speaker directly.
-  GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
+  GPIO38 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
 
 Switch it on and set the volume on the setup page: **Notify → Beeper**.

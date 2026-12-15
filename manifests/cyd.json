@@ -1,6 +1,6 @@
 {
   "name": "ESP32 Temperature Monitor (CYD ESP32-2432S028, 1 USB port)",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,19 +8,19 @@
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "../firmware/v0.8.0/cyd/parts/bootloader.bin",
+          "path": "../firmware/v0.8.1/cyd/parts/bootloader.bin",
           "offset": 4096
         },
         {
-          "path": "../firmware/v0.8.0/cyd/parts/partitions.bin",
+          "path": "../firmware/v0.8.1/cyd/parts/partitions.bin",
           "offset": 32768
         },
         {
-          "path": "../firmware/v0.8.0/cyd/parts/boot_app0.bin",
+          "path": "../firmware/v0.8.1/cyd/parts/boot_app0.bin",
           "offset": 57344
         },
         {
-          "path": "../firmware/v0.8.0/cyd/tempmon-cyd-v0.8.0.bin",
+          "path": "../firmware/v0.8.1/cyd/tempmon-cyd-v0.8.1.bin",
           "offset": 65536
         }
       ]
