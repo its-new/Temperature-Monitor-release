@@ -1,25 +1,25 @@
 {
-  "version": "0.8.1",
+  "version": "0.8.2",
   "date": "2026-12-15",
-  "notes": "E290: the beeper now defaults to GPIO38 (J2 pin 5). Devices already set up keep their beeper GPIO.",
+  "notes": "E290: the beeper default is back to GPIO47 (J3 pin 38). If you set up on v0.8.1, press Restore project defaults to move it back.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/e290/tempmon-e290-v0.8.1.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/e290/tempmon-e290-v0.8.2.bin",
       "size": 1240560,
-      "sha256": "dab8fbeb10e8b7e817d11a1b97178604d3139110b965c24c93c3e385c77d3fd8",
-      "sig": "MEYCIQDNJsffdO/qZqX6WQC3/TJPaEGDH6YYWDenFMlGMNipwgIhAKzYjm/ZiC0pjOh3ZR+14hoAib/RQSymEJReQ25kA8/v"
+      "sha256": "60a90e2952ce1b3070542a48debdfcf5288dbc55dbc1735b354f08f5a20a7aae",
+      "sig": "MEUCIQDhEm8AAZyJ9SVkLfZX9X6Z3c4WCn32oI4UYv+/rCct1AIgCKscbYcYeavX7SDM6ITf4nEDURQGxhPJ5Ib8v4ONv0M="
     },
     "cyd2usb": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/cyd2usb/tempmon-cyd2usb-v0.8.1.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/cyd2usb/tempmon-cyd2usb-v0.8.2.bin",
       "size": 1354960,
-      "sha256": "5fe901a0a5cd276b93e501962de7bbf4ba66dc3837e1ffeb2b2fd10ca1cccfc2",
-      "sig": "MEYCIQD0WFUkc9T9DCUB0pQnPY/Fa00yzVf8AUZfufvAljcn/wIhAOgyTlfj2AlE6FItuVusq/hU1oczMg8Fqq3FW8gwGJHB"
+      "sha256": "95b7c0cfaec0309c511a0c727aa878ee6c659e8eeabc27a52eee6b076175cf54",
+      "sig": "MEUCIA8Y4VjdnDk7e40xx8gOJxYEzViIrkV1OpdnkVmlqCVfAiEA5iQypHdEHvyo8MwaXU0aR30u8w6+7vV7wNBR6NZDTGk="
     },
     "cyd": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.1/cyd/tempmon-cyd-v0.8.1.bin",
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/cyd/tempmon-cyd-v0.8.2.bin",
       "size": 1355008,
-      "sha256": "ac15ffe045ef2820cfc6e7356722170c27765ac18e178209ba011552f74f017e",
-      "sig": "MEUCIQDhDs1HSGKS6MB/5SAH+v0+1zQh3BgNOQKqKlAg/ucWdgIga6vTd2iWT4sAgkdiJxePAORBg9omYLDI3MDTBS8T+1E="
+      "sha256": "b0955fd0b085970b571046fa51f56cb7fc5a14f7e2905f9a2268211b7501f185",
+      "sig": "MEQCIAImJ35NgoRndBWV/3ZhZ4lij8UutUyZ2QCZ98kZQ4nZAiBdVIYizGyWGh8FQlcCok3it9hY61KOXQIRmAIJF4dzlA=="
     }
   }
 }

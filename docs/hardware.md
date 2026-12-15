@@ -46,18 +46,18 @@ with the [web installer](https://its-new.github.io/Temperature-Monitor-release/)
 The E290 has a **2 × 20 female header**. Heltec numbers the pins on two connectors: **J2** (one
 row) and **J3** (the other row).
 
-> **Note:** Heltec's "HT-VME290 pin map" PDF wrongly labels J2 pins 3, 5 and 7 as 44, 43 and 17
-> (every other pin number on it is correct). Go by the socket position: GPIO39 is **J2 pin 3** and
-> GPIO38 is **J2 pin 5**.
-
 | E290 header pin | Signal | Probe wire (usual colours) |
 |---|---|---|
-| **J2 pin 17** (or J2 pin 1) | 3.3 V | **Red** (VDD) |
+| **J2 pin 1** (or J2 pin 17) | 3.3 V | **Red** (VDD) |
 | **J2 pin 35** | GPIO17 — probe data | **Yellow** (DATA) — some probes use white or blue |
 | **J2 pin 39** | GND | **Black** (GND) |
 
+Tip: if you add a 3-pin connector between the board and the probes, put 3.3 V on the middle pin,
+so a plug inserted backwards swaps data and GND instead of reversing the power, which would damage
+the probes.
+
 ```
-E290 3V  (J2-17) ──────┬──────────── Probe RED    (both probes)
+E290 3V  (J2-1) ───────┬──────────── Probe RED    (both probes)
                        │
                      4.7 kΩ
                        │
@@ -71,7 +71,7 @@ E290 GND (J2-39) ─────────────────── Probe
    has one built in — usually marked with a resistor on the board).
 3. For two probes, connect them **in parallel**: red to red, yellow to yellow, black to black.
    Both share the one data pin; the firmware tells them apart by their built-in serial numbers.
-4. Check with a multimeter before connecting the probes: J2-17 to J2-39 should read about 3.3 V
+4. Check with a multimeter before connecting the probes: J2-1 to J2-39 should read about 3.3 V
    when the board is powered.
 5. Power up. Within a few seconds the screen shows each probe's temperature. If it says **No probes
    found**, check the wiring and the pull-up resistor.
@@ -144,16 +144,14 @@ much more. Longer reading intervals and fewer reports give the longest battery l
 
 ## Beeper (optional)
 
-The beeper output is **GPIO38** (header **J2 pin 5**, shared with QuickLink SCL) by default
-(firmware before v0.8.1: GPIO47, J3 pin 38 — a device set up then keeps it until you press
-**Restore project defaults**). Another free pin can be chosen on
+The beeper output is **GPIO47** (header **J3 pin 38**) by default. Another free pin can be chosen on
 the setup page: **Device → Advanced configuration → Beeper GPIO** (the list shows each pin's header
 position). The firmware outputs a 2.7 kHz tone, so use a **passive** piezo buzzer or a speaker — an
 "active" buzzer will only click.
 
-- **Passive piezo buzzer:** GPIO38 (J2 pin 5) → 100 Ω → piezo (+); piezo (−) → GND (J2 pin 39).
+- **Passive piezo buzzer:** GPIO47 (J3 pin 38) → 100 Ω → piezo (+); piezo (−) → GND (J2 pin 39).
 - **Small 8 Ω speaker:** needs a transistor driver; an ESP32 pin can't drive a speaker directly.
-  GPIO38 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
+  GPIO47 → 1 kΩ → base of an NPN transistor (2N2222, 2N3904, BC337); emitter → GND; speaker in
   series with a 47 Ω resistor between **5 V** (J3 pin 2) and the collector.
 
 Switch it on and set the volume on the setup page: **Notify → Beeper**.
@@ -176,7 +174,7 @@ Switch it on and set the volume on the setup page: **Notify → Beeper**.
 
 ## Checklist before powering up
 
-- [ ] Probe wires: red → 3.3 V (J2-17), yellow → GPIO17 (J2-35), black → GND (J2-39)
+- [ ] Probe wires: red → 3.3 V (J2-1), yellow → GPIO17 (J2-35), black → GND (J2-39)
 - [ ] 4.7 kΩ pull-up between 3.3 V and data (or a terminal adapter with one built in)
 - [ ] Battery (if used): polarity checked against the board's + / − marks
 - [ ] No bare wires touching each other or the board

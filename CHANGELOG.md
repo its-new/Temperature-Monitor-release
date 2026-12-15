@@ -2,6 +2,15 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.8.2 — 2026-12-15
+
+- **E290: the beeper default is back to GPIO47** (header **J3 pin 38**), as before v0.8.1. A device
+  set up (or reset to defaults) on v0.8.1 keeps GPIO38 after updating; to move it back, use
+  **Device → Advanced configuration → Restore project defaults**. Devices that were already on
+  GPIO47 need nothing.
+- Docs: 3.3 V for the probes is now shown on **J2 pin 1** (J2 pin 17 also works), with a tip to
+  put 3.3 V on the middle pin of a 3-pin connector. The note about Heltec's pin-map PDF was removed.
+
 ## v0.8.1 — 2026-12-15
 
 - **E290: the beeper now defaults to GPIO38** (header **J2 pin 5**, shared with QuickLink SCL)
