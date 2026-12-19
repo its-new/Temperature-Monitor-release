@@ -305,7 +305,7 @@ doesn't show it.
   ups and downs don't redraw the screen. With no Wi-Fi connection the bars are empty. In battery
   saver mode Wi-Fi is only on briefly, so the bars show the signal from the last connection.
 - The device's network address (`name.local`), or `Setup: TempMon-XXXX 192.168.4.1` while the
-  setup network is open, or `Asleep - press button` while asleep in battery saver mode.
+  setup network is open, or `ASLEEP - press button` while asleep in battery saver mode.
 
 **Probe area:**
 
@@ -715,6 +715,7 @@ A passive piezo buzzer or small speaker on the board sounds alarms at the device
 |---|---|---|
 | Use the beeper | off | |
 | Volume | Medium | Low / Medium / High |
+| Tone | 2700 Hz | Slider, 500–5000 Hz in 100 Hz steps. Releasing the slider plays a short preview at that pitch (nothing is saved until you save). Piezo buzzers are loudest near their rated frequency (usually 2–4 kHz); move it lower for a softer, deeper tone or to match a speaker |
 | Repeat | on | Repeat the alarm pattern until silenced or timed out |
 | Stop repeating after | 1 min | 0 = until silenced |
 | Quiet hours | off | e.g. 22:00 to 07:00: no beeps during these hours |
@@ -851,7 +852,7 @@ work. Messages that couldn't be sent (no Wi-Fi) are kept and retried, with growi
 **user button**: it wakes up, connects, and stays awake for the **Stay awake period**
 (default 10 minutes). Every page load or settings change restarts that timer. A yellow bar at
 the top of the page counts down and has a **Stay awake** button. When the time is up the screen
-header shows **Asleep - press button** and the device goes back to sleep.
+header shows **ASLEEP - press button** and the device goes back to sleep.
 
 **Restarts are always reported.** A wake-up from sleep is not a restart. A real restart (power
 loss, reset button, crash, firmware update) always connects to Wi-Fi, logs "Device started" and
@@ -1022,7 +1023,7 @@ on the screen works like a short press):
 | SMS: "out of credits" | Top up at textbelt.com. |
 | Upload can't connect | In battery saver mode, press the user button to wake the device first. Otherwise hold BOOT, tap RST, release BOOT, upload again. |
 | Forgot the login | Hold the user button 10 s (login reset). |
-| Page stops responding, screen says **Asleep - press button** | Battery saver mode: press the user button to wake it for setup. |
+| Page stops responding, screen says **ASLEEP - press button** | Battery saver mode: press the user button to wake it for setup. |
 | Battery shows about 4.2 V (100 %) with no battery | Normal on USB: the charger holds the battery connector at 4.2 V. |
 | Device on a power bank keeps going dead | The power bank switches itself off at low current. Use one with an always-on / trickle mode, or a LiPo on the board. |
 | Screen shows `Last read 0h 3m after start` | The clock hasn't been set from the internet yet (no Wi-Fi or internet). |

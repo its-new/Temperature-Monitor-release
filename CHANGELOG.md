@@ -2,6 +2,15 @@
 
 All releases: https://github.com/its-new/Temperature-Monitor-release/releases
 
+## v0.8.3 — 2026-12-19
+
+- **Beeper tone slider**: Notify → Beeper has a new **Tone** setting, 500–5000 Hz (default 2700 Hz,
+  as before). Releasing the slider plays a short preview. Piezo buzzers are loudest near their
+  rated frequency (usually 2–4 kHz); lower tones sound softer and deeper.
+- E290: in battery saver sleep the screen header now shows **ASLEEP - press button**.
+- **Notification settings are reset to defaults** by this update (beeper, email, ntfy, SMS and the
+  routing grid): re-enter them on the Notify tab after updating.
+
 ## v0.8.2 — 2026-12-15
 
 - **E290: the beeper default is back to GPIO47** (header **J3 pin 38**), as before v0.8.1. A device

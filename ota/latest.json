@@ -1,25 +1,25 @@
 {
-  "version": "0.8.2",
-  "date": "2026-12-15",
-  "notes": "E290: the beeper default is back to GPIO47 (J3 pin 38). If you set up on v0.8.1, press Restore project defaults to move it back.",
+  "version": "0.8.3",
+  "date": "2026-12-19",
+  "notes": "Beeper: new Tone slider (500-5000 Hz) on the Notify tab. E290 screen shows ASLEEP in battery saver sleep. Notification settings reset to defaults: re-enter them after updating.",
   "builds": {
     "e290": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/e290/tempmon-e290-v0.8.2.bin",
-      "size": 1240560,
-      "sha256": "60a90e2952ce1b3070542a48debdfcf5288dbc55dbc1735b354f08f5a20a7aae",
-      "sig": "MEUCIQDhEm8AAZyJ9SVkLfZX9X6Z3c4WCn32oI4UYv+/rCct1AIgCKscbYcYeavX7SDM6ITf4nEDURQGxhPJ5Ib8v4ONv0M="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.3/e290/tempmon-e290-v0.8.3.bin",
+      "size": 1242032,
+      "sha256": "ad0314bed07801957784dd7b0d0bc100e8ad776d2173f07ab411e2c7fccfb8a9",
+      "sig": "MEUCIE4D4AO7aYRM64O8vAu0uxL/kkKPn7ktInJgU5i3VpEkAiEA4PvjCXQay/p6anArunDXo9xrq3m5Vbg/GI8sImWS29M="
     },
     "cyd2usb": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/cyd2usb/tempmon-cyd2usb-v0.8.2.bin",
-      "size": 1354960,
-      "sha256": "95b7c0cfaec0309c511a0c727aa878ee6c659e8eeabc27a52eee6b076175cf54",
-      "sig": "MEUCIA8Y4VjdnDk7e40xx8gOJxYEzViIrkV1OpdnkVmlqCVfAiEA5iQypHdEHvyo8MwaXU0aR30u8w6+7vV7wNBR6NZDTGk="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.3/cyd2usb/tempmon-cyd2usb-v0.8.3.bin",
+      "size": 1356416,
+      "sha256": "49a5f3a9ac92e07b158cffbfd15fbb1ead69c2318d0ec6881d753a118cc0a42d",
+      "sig": "MEUCIDiPLso4/VtcwoDLboRGg6toRKCz/RvLXKIlSavIULfWAiEAyMJQTabI4y1ccxqhrcW9c2Sk68T4S6pg86vuzvAvwTc="
     },
     "cyd": {
-      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.2/cyd/tempmon-cyd-v0.8.2.bin",
-      "size": 1355008,
-      "sha256": "b0955fd0b085970b571046fa51f56cb7fc5a14f7e2905f9a2268211b7501f185",
-      "sig": "MEQCIAImJ35NgoRndBWV/3ZhZ4lij8UutUyZ2QCZ98kZQ4nZAiBdVIYizGyWGh8FQlcCok3it9hY61KOXQIRmAIJF4dzlA=="
+      "url": "https://raw.githubusercontent.com/its-new/Temperature-Monitor-release/main/firmware/v0.8.3/cyd/tempmon-cyd-v0.8.3.bin",
+      "size": 1356464,
+      "sha256": "f23f1336bee83d9507c2d5662ad6ef398ddf09c749b0914a361ae3ef06cae325",
+      "sig": "MEUCIQDz1vDu4skG5vpneXOAXnyTVy+OejiNeE9DRX6AR6QQuwIgLUNUMZ7A7IZNdlsHT/JEjRTb2WaEWXnNZr3YuyKlVaE="
     }
   }
 }
